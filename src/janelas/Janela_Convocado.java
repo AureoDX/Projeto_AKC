@@ -62,19 +62,23 @@ import org.jdesktop.animation.timing.TimingTarget;
 import org.jdesktop.animation.timing.TimingTargetAdapter;
 import org.springframework.util.StringUtils;
 import com.raven.chart.ModelChart;
+import controleDao.Cad_Torneio_Dao;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Window;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseMotionAdapter;
 import java.io.IOException;
 import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.JSeparator;
 import javax.swing.JViewport;
 import javax.swing.SwingConstants;
+import modelo.Cad_Torneio_Bean;
 import visao.TelaPrincipal;
 
 
@@ -91,105 +95,154 @@ public class Janela_Convocado extends javax.swing.JPanel {
         initComponents();
         setOpaque(false); 
         
-         /*addComponentListener(new ComponentAdapter() {
-        @Override
-        public void componentResized(ComponentEvent e) {
-            SwingUtilities.invokeLater(() -> {
-                panelCentral.revalidate();
-                panelCentral.repaint();
+        // =========================
+        // LISTENER (SEGURO)
+        // =========================
+        Window window = SwingUtilities.getWindowAncestor(panelCentral);
+        if (window != null) {
+            window.addComponentListener(new ComponentAdapter() {
+                @Override
+                public void componentResized(ComponentEvent e) {
+                    SwingUtilities.invokeLater(() -> {
+                        panelCentral.revalidate();
+                        panelCentral.repaint();
+                    });
+                }
             });
         }
-        });*/
-        
-        // PANEL CENTRAL (CONTÊINER PRINCIPAL)
-        panelCentral.setLayout(new MigLayout("insets 0, fill, align center top", "[grow]", "[]"));
+
+
+        // =========================
+        // PANEL CENTRAL
+        // =========================
+        panelCentral.setLayout(new MigLayout(
+            "insets 0, fill, align center top",
+            "[grow]",
+            "[grow]"
+        ));
         panelCentral.setBackground(new Color(245, 247, 250));
-        //panelCentral.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        panelCentral.add(panelDesign, "growx, pushy");
         panelCentral.setOpaque(false);
-        
-         JPanel wrapperScroll = new JPanel(new MigLayout(
-        "insets 0, fillx",
-        "[grow]",
-        "[top]"
-        )) {
-            @Override
-            public Dimension getPreferredSize() {
-                if (getParent() != null) {
-                    return new Dimension(getParent().getWidth(), super.getPreferredSize().height);
-                }
-                return super.getPreferredSize();
-            }
-        };
+
+        // 🔥 CORRIGIDO
+        panelCentral.add(panelDesign, "grow, push");
+
+
+        // =========================
+        // WRAPPER
+        // =========================
+        JPanel wrapperScroll = new JPanel(new MigLayout(
+            "insets 0, fillx",
+            "[grow]",
+            "[top]"
+        ));
         wrapperScroll.setOpaque(false);
-        
-        lblEpoca.setPreferredSize(new Dimension(140, 35));
- 
+
+
+        // =========================
         // PANEL DESIGN
+        // =========================
         panelDesign.setLayout(new MigLayout(
-        "wrap 1, insets 0, fillx",
-        "[grow]",
-        "[]10[]15[]15[]15[]"
+            "wrap 1, insets 0, fillx",
+            "[grow]",
+            "[]10[]15[]15[]15[]"
         ));
         panelDesign.setBackground(new Color(245, 247, 250));
         panelDesign.setOpaque(false);
-        
+
+
+        // =========================
+        // PANEL PROCURAR
+        // =========================
         panelProcurar.setLayout(new MigLayout(
-        "insets 5, fillx",
-        "[left][grow][]",   // esquerda | meio | direita
-        "[]"
+            "insets 5, fillx",
+            "[left][grow][]",
+            "[]"
         ));
-        
-        panelProcurar.add(lblPesquisa, "split 2, align left");
+
+        panelProcurar.add(lblPesquisa, "split 2");
         panelProcurar.add(txtProcurar, "growx");
-        
+
         JPanel panelDireita = new JPanel(new MigLayout("insets 0", "[]5[]5[]", "[]"));
         panelDireita.setOpaque(false);
-        
-        panelDireita.add(lblIconeFechar, "gap 10");
-        panelDireita.add(lblProcurar, " gap 10");
-        panelDireita.add(lblDeletar, " gap 10");
-        
+
+        panelDireita.add(lblIconeFechar);
+        panelDireita.add(lblProcurar);
+        panelDireita.add(lblDeletar);
+
         panelProcurar.add(panelDireita, "right");
 
-        // ADICIONANDO COMPONENTES
+
+        // =========================
+        // ADD COMPONENTES
+        // =========================
         panelDesign.add(panelTopo, "growx");
         panelDesign.add(panelProcurar, "center, w min(100%,700px)");
         panelDesign.add(panelTags, "center, w min(100%,700px)");
         
-        JPanel panelConteudo = new JPanel(new MigLayout(
-        "wrap 2, gap 15 15, insets 0",
-        "[250!][grow]",
-        ""
+         // PANEL TAGS
+        panelTags.setLayout(new MigLayout(
+        "insets 0, align center, gap 10", // 🔥 centraliza tudo
+        "[][][][][][]",  // botões com espaçamento
+        "[]"
         ));
-        panelConteudo.setBackground(new Color(245, 247, 250));
+       
+        panelTags.add(btnTodos, "h 50!");   
+        panelTags.add(btnEscolinha, "h 50!");
+        panelTags.add(btnSub_13, "h 50!");
+        panelTags.add(btnSub_15, "h 50!");
+        panelTags.add(btnSub_17, "h 50!");
+        panelTags.add(btnSub_20, "h 50!");
+        panelTags.add(btnSeniores, "h 50!");
+          
+        panelTags.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
+
+        // =========================
+        // PANEL CONTEÚDO (RESPONSIVO)
+        // =========================
+        JPanel panelConteudo = new JPanel(new MigLayout(
+            "wrap 2, gap 10 10, insets 0, fillx",
+            "[250!][grow]",
+            "[][grow][][grow]"
+        ));
         panelConteudo.setOpaque(false);
-        
+
         panelDesign.add(panelConteudo, "growx, alignx center");
 
-        // 🔹 LINHA 1 → FOTO + CARD
+
+        // 🔹 LINHA 1
         panelConteudo.add(panelFotodoJogador, "w 250!, growy");
-        panelConteudo.add(panelCard_Principal, "growx, h 460!");
+        panelConteudo.add(panelCard_Principal, "w min(100%,900px)");
 
-        // 🔹 LINHA 2 → DADOS GERAIS (OCUPA TUDO)
-        panelConteudo.add(panelDadosGerais, "span 2, growx, h 150!");
 
-        // 🔹 LINHA 3 → GRÁFICO
-        panelConteudo.add(panelChart, "span 2, growx, h 250!");
+        // 🔹 LINHA 2
+        panelConteudo.add(panelDadosGerais, "span 2, growx");
 
-        // 🔹 LINHA 4 → DADOS JOGADOR (TABELA)
-        panelConteudo.add(panelDadosJogador, "span 2, growx");
-        table.setPreferredSize(new Dimension(750, 370));
 
-        // ADICIONA AO CENTRAL
-        //panelDesign.add(panelConteudo, "growx, alignx center");
-        panelChart.setLayout(new MigLayout("fill, insets 0", "[grow]", "[grow]"));
-        chart= new Chart();
-        panelChart.add(chart, "growx");
-             
-        // ADICIONA AO CENTRAL
-        //panelDesign.add(panelConteudo, "growx, alignx center");
-        wrapperScroll.add(panelDesign, "alignx center, top, w 100%, wmax 900");
+        // 🔹 LINHA 3 (CHART CONTROLADO)
+        panelChart.setLayout(new MigLayout("insets 0, fill", "[grow]", "[grow]"));
+
+        // 🔥 mantém controle sem travar layout
+        panelChart.setMinimumSize(new Dimension(0, 200));
+        panelChart.setPreferredSize(new Dimension(0, 250));
+
+        chart = new Chart();
+        panelChart.removeAll();
+        panelChart.add(chart, "center");
+
+        panelConteudo.add(panelChart, "span 2, growx, h 300!");
+
+
+        // 🔹 LINHA 4
+        panelConteudo.add(panelDadosJogador, "span 2, grow");
+
+        table.setPreferredScrollableViewportSize(new Dimension(750, 370));
+        table.setFillsViewportHeight(true);
+
+
+        // =========================
+        // FINAL
+        // =========================
+        wrapperScroll.add(panelDesign, "growx, pushx, w min(90%,900px)");
         
         
         criarPainelFormulario();
@@ -215,23 +268,23 @@ public class Janela_Convocado extends javax.swing.JPanel {
         
         // CARD OFENSIVO --------------------------------
         
-        Card_Ofensivo.setBackground(new Color(253, 156, 36));
-        Card_Ofensivo.setGradientColor(new Color(245, 139, 29));
+        Card_Ofensivo.setBackground(new Color(233, 239, 254));
+        Card_Ofensivo.setGradientColor(new Color(233, 239, 254));
         
         // CARD DEFESA ---------------------------------
         
-        Card_Defesa.setBackground(new Color(32, 170, 159));
-        Card_Defesa.setGradientColor(new Color(21, 145, 139));
+        Card_Defesa.setBackground(new Color(239, 233, 254));
+        Card_Defesa.setGradientColor(new Color(239, 233, 254));
         
         // CARD DISCIPLINA ---------------------------------
         
-        Card_Disciplina.setBackground(new Color(120, 87, 188));
-        Card_Disciplina.setGradientColor(new Color(112, 80, 183));
+        Card_Disciplina.setBackground(new Color(254, 235, 237));
+        Card_Disciplina.setGradientColor(new Color(254, 235, 237));
         
         // CARD PASSES ---------------------------------
         
-        Card_Passes.setBackground(new Color(229, 57, 54));
-        Card_Passes.setGradientColor(new Color(214, 55, 55));
+        Card_Passes.setBackground(new Color(239, 233, 253));
+        Card_Passes.setGradientColor(new Color(239, 233, 253));
         
         // PANEL PROCURAR--------------------------------
         
@@ -246,8 +299,8 @@ public class Janela_Convocado extends javax.swing.JPanel {
         
         // PANEL CHART (GRÁFICO)---------------------------
         
-        panelChart.setBackground(new Color(45, 59, 90));
-        panelChart.setGradientColor(new Color(45, 59, 100));
+        panelChart.setBackground(new Color(255, 255, 255));
+        panelChart.setGradientColor(new Color(255, 255, 255));
         chart.setBackground(Color.WHITE);
         chart.setForeground(new Color(45, 59, 90));
        // -------------------------------------------------
@@ -323,10 +376,9 @@ public class Janela_Convocado extends javax.swing.JPanel {
             criarPanelTopo();
             selecionarBotao(btnTodos);
             botãoTags();
-      
     }
     
-  private void resetChart() {
+    private void resetChart() {
     panelChart.removeAll();
 
     chart = new Chart();
@@ -359,7 +411,7 @@ public class Janela_Convocado extends javax.swing.JPanel {
     private void estilizarLabels(JLabel... labels) {
 
     Font fonte = new Font("Poppins", Font.PLAIN, 14);
-    Color cor = Color.WHITE;
+    Color cor = new Color(45, 59, 100);
 
     for (JLabel lbl : labels) {
         lbl.setFont(fonte);
@@ -427,28 +479,46 @@ public class Janela_Convocado extends javax.swing.JPanel {
 }
   
   private void criarPanelTopo() {
-        panelTopo.setLayout(new MigLayout(
-        "insets 0, fillx",
-        "[left][grow][right]",
-        "[]"
-        ));
-    
-        panelTopo.add(lblCadastro_Equipa_Técnica, "cell 0 0, align left");
 
-        // 🔥 direita (mesma célula com split)
-        panelTopo.add(jLabel1, "cell 2 0, split 2, aligny center");
-        panelTopo.add(lblEpoca, "aligny center");
-        lblEpoca.setOpaque(false);
-        jLabel1.setOpaque(false);
-        
-        Dimension tamanho = new Dimension(50, 35);
-        jLabel1.setPreferredSize(tamanho);
-        lblEpoca.setPreferredSize(tamanho);
-        jLabel1.setBackground(Color.BLUE);
-        lblEpoca.setBackground(Color.red);
-        
-        panelTopo.revalidate();
-        panelTopo.repaint();
+    panelTopo.removeAll();
+    panelTopo.setLayout(new MigLayout(
+        "insets 0, fillx",
+        "[left][grow][right][right]",
+        "[]"
+    ));
+
+    // ================= ESQUERDA =================
+    panelTopo.add(lblCadastro_Equipa_Técnica, "cell 0 0, align left");
+
+    // espaço flexível
+    panelTopo.add(new JLabel(), "cell 1 0, growx");
+
+    // ================= DIREITA =================
+
+    // Época
+    JPanel panelEpoca = new JPanel(new MigLayout(
+        "insets 0",
+        "[][grow]",
+        "[]"
+    ));
+    panelEpoca.setOpaque(false);
+
+    panelEpoca.add(Título("ÉPOCA"));
+    panelEpoca.add(lblEpoca, "w 80!, h 35!");
+
+    // adiciona lado a lado (direita)
+    JPanel painelDireito = new JPanel(new MigLayout(
+        "insets 0, gapx 20",
+        "[][grow]",
+        "[]"
+    ));
+    painelDireito.setOpaque(false);
+    painelDireito.add(panelEpoca);
+
+    panelTopo.add(painelDireito, "cell 2 0, align right");
+
+    panelTopo.revalidate();
+    panelTopo.repaint();
 }
     
     private void criarPainelFormulario() {
@@ -502,45 +572,70 @@ public class Janela_Convocado extends javax.swing.JPanel {
 // =========================
     panelCard_Principal.removeAll();
 
-    panelCard_Principal.setLayout(new GridLayout(2, 2, 10, 2));
+        panelCard_Principal.setLayout(new MigLayout(
+            "insets 3, gap 15 15, fillx",
+            "[grow]",     // 👈 apenas UMA coluna
+            "[][2!][grow]" // título, separador, cards
+        ));
 
-    // Define tamanho preferido dos cards (opcional, para uniformidade)
-    
-    Dimension tamanhoCard = new Dimension(195, 150);
+        // TÍTULO
+        panelCard_Principal.add(Título("Estatísticas"), "align left, wrap");
 
-    Card_Ofensivo.setPreferredSize(tamanhoCard);
-    Card_Ofensivo.setMinimumSize(tamanhoCard);
-    Card_Ofensivo.setMaximumSize(tamanhoCard);
+        // SEPARADOR
+        panelCard_Principal.add(criarSeparador(), "growx, h 2!, wrap");
 
-    Card_Passes.setPreferredSize(tamanhoCard);
-    Card_Passes.setMinimumSize(tamanhoCard);
-    Card_Passes.setMaximumSize(tamanhoCard);
+        // =========================
+        // PAINEL DOS CARDS
+        // =========================
+        JPanel panelCards = new JPanel(new MigLayout(
+        "insets 5, gap 10, fill",
+        "[grow, fill][grow, fill]",   // colunas iguais
+        "[grow, fill][grow, fill]"    // linhas iguais
+        ));
+        panelCards.setOpaque(false);
 
-    Card_Defesa.setPreferredSize(tamanhoCard);
-    Card_Defesa.setMinimumSize(tamanhoCard);
-    Card_Defesa.setMaximumSize(tamanhoCard);
+        // tamanho
+        /*Dimension tamanhoCard = new Dimension(195, 200);
 
-    Card_Disciplina.setPreferredSize(tamanhoCard);
-    Card_Disciplina.setMinimumSize(tamanhoCard);
-    Card_Disciplina.setMaximumSize(tamanhoCard);
+        Card_Ofensivo.setPreferredSize(tamanhoCard);
+        Card_Passes.setPreferredSize(tamanhoCard);
+        Card_Defesa.setPreferredSize(tamanhoCard);
+        Card_Disciplina.setPreferredSize(tamanhoCard);*/
+        
+        Dimension baseSize = new Dimension(190, 210);
 
-    // Adiciona os cards no painel
-    panelCard_Principal.add(Card_Ofensivo);
-    panelCard_Principal.add(Card_Passes); // wrap → vai para próxima linha
-    panelCard_Principal.add(Card_Defesa);
-    panelCard_Principal.add(Card_Disciplina);
+        JComponent[] cards = {
+            Card_Ofensivo,
+            Card_Passes,
+            Card_Defesa,
+            Card_Disciplina
+        };
 
-    // Atualiza o painel
-    panelCard_Principal.revalidate();
-    panelCard_Principal.repaint();
+        for (JComponent c : cards) {
+            c.setPreferredSize(baseSize);
+            c.setMinimumSize(new Dimension(190, 210)); // evita ficar pequeno demais
+            c.setMaximumSize(new Dimension(500, 300)); // evita esticar demais
+        }
+
+        // CARDS
+        panelCards.add(Card_Ofensivo, "grow");
+        panelCards.add(Card_Passes, "grow, wrap");
+        panelCards.add(Card_Defesa, "grow");
+        panelCards.add(Card_Disciplina, "grow");
+
+        // adiciona
+        panelCard_Principal.add(panelCards, "growx");
+
+        panelCard_Principal.revalidate();
+        panelCard_Principal.repaint();
     
     // PANEL CARD OFENSIVO
     // =========================
     Card_Ofensivo.removeAll();
 
     Card_Ofensivo.setLayout(new MigLayout(
-        "wrap 2, insets 5, gap 10",
-        "[left][grow]"
+    "wrap 2, insets 5, gap 15 10",
+    "[grow][grow]"
     ));
 
   
@@ -549,16 +644,16 @@ public class Janela_Convocado extends javax.swing.JPanel {
     Card_Ofensivo.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
     
     Card_Ofensivo.add(subTítulo("Golos:"));
-    Card_Ofensivo.add(lblGolos, "h 20!");
+    Card_Ofensivo.add(lblGolos, "align right, gapright 10");
 
     Card_Ofensivo.add(subTítulo("Assistências:"));
-    Card_Ofensivo.add(lblAssis, "h 20!");   
+    Card_Ofensivo.add(lblAssis, "align right, gapright 10");
 
     Card_Ofensivo.add(subTítulo("Remates Certos:"));
-    Card_Ofensivo.add(lblRemates_Certos, "h 20!");
+    Card_Ofensivo.add(lblRemates_Certos, "align right, gapright 10");
 
     Card_Ofensivo.add(subTítulo("Remates Errados:"));
-    Card_Ofensivo.add(lblRemates_Errados, "h 20!");
+    Card_Ofensivo.add(lblRemates_Errados, "align right, gapright 10, wrap");
 
     Card_Ofensivo.revalidate();
     Card_Ofensivo.repaint();
@@ -568,8 +663,8 @@ public class Janela_Convocado extends javax.swing.JPanel {
     Card_Passes.removeAll();
 
     Card_Passes.setLayout(new MigLayout(
-          "wrap 2, insets 5, gap 10",
-        "[left][grow]"
+          "wrap 2, insets 5, gap 15 10",
+        "[grow][grow]"
     ));
 
     // TÍTULO
@@ -579,19 +674,19 @@ public class Janela_Convocado extends javax.swing.JPanel {
 
     // PASSES CERTOS
     Card_Passes.add(subTítulo("Certos:"));
-    Card_Passes.add(lblPasses_Certos, "h 20!");
+    Card_Passes.add(lblPasses_Certos, "align right, gapright 10");
 
     // PASSES ERRADOS
     Card_Passes.add(subTítulo("Errados:"));
-    Card_Passes.add(lblPasses_Errados, "h 20!");
+    Card_Passes.add(lblPasses_Errados, "align right, gapright 10");
     
     // CRUZ CERTOS
     Card_Passes.add(subTítulo("Cruz Certos:"));
-    Card_Passes.add(lblCruz_Certos, "h 20!");
+    Card_Passes.add(lblCruz_Certos, "align right, gapright 10");
     
     // CRUZ ERRADOS
     Card_Passes.add(subTítulo("Cruz Errados:"));
-    Card_Passes.add(lblCruz_Errados, "h 20!");
+    Card_Passes.add(lblCruz_Errados, "align right, gapright 10, wrap");
 
     // =========================
     // REFRESH
@@ -604,34 +699,29 @@ public class Janela_Convocado extends javax.swing.JPanel {
     Card_Defesa.removeAll();
 
     Card_Defesa.setLayout(new MigLayout(
-         "wrap 2, insets 5, gap 10",
-        "[left][grow]"
+        "wrap 2, insets 5, gap 15 10",
+        "[grow][grow]"
     ));
 
     // TÍTULO
     Card_Defesa.add(Título("Defesa"), "span 2, align center, gapbottom 5");
-    
+
     Card_Defesa.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
 
-    // DUELOS GANHOS
+    // CAMPOS
     Card_Defesa.add(subTítulo("Duelos Ganhos:"));
-    Card_Defesa.add(lblDuelos_Ganhos, "h 20!");
+    Card_Defesa.add(lblDuelos_Ganhos, "align right, gapright 10");
 
-    // DUELOS PERDIDOS
     Card_Defesa.add(subTítulo("Duelos Perdidos:"));
-    Card_Defesa.add(lblDuelos_Perdidos, "h 20!");
-    
-    // PERDAS
-    Card_Defesa.add(subTítulo("Perdas:"));
-    Card_Defesa.add(lblPerdas, "h 20!");
-    
-    // OPORTUNIDADES
-    Card_Defesa.add(subTítulo("Opt. de Golos:"));
-    Card_Defesa.add(lblOpt, " h 20!");
+    Card_Defesa.add(lblDuelos_Perdidos, "align right, gapright 10");
 
-    // =========================
+    Card_Defesa.add(subTítulo("Perdas:"));
+    Card_Defesa.add(lblPerdas, "align right, gapright 10");
+
+    Card_Defesa.add(subTítulo("Opt. Golos:"));
+    Card_Defesa.add(lblOpt, "align right, , gapright 10, wrap");
+
     // REFRESH
-    // =========================
     Card_Defesa.revalidate();
     Card_Defesa.repaint();
     
@@ -640,8 +730,8 @@ public class Janela_Convocado extends javax.swing.JPanel {
     Card_Disciplina.removeAll();
 
     Card_Disciplina.setLayout(new MigLayout(
-          "wrap 2, insets 5, gap 10",
-        "[left][grow]"
+          "wrap 2, insets 5, gap 15 10",
+        "[grow][grow]"
     ));
 
     // TÍTULO
@@ -651,19 +741,19 @@ public class Janela_Convocado extends javax.swing.JPanel {
 
     // FALTAS COMETIDAS
     Card_Disciplina.add(subTítulo("Faltas Cometidas:"));
-    Card_Disciplina.add(lblFalta_Cometidas, "h 20!");
+    Card_Disciplina.add(lblFalta_Cometidas, "align right, gapright 10");
 
     // FALTAS SOFRIDAS
     Card_Disciplina.add(subTítulo("Faltas Sofridas:"));
-    Card_Disciplina.add(lblFaltas_Sofridas, "h 20!");
+    Card_Disciplina.add(lblFaltas_Sofridas, "align right, gapright 10");
     
     // AMARELO
     Card_Disciplina.add(subTítulo("Amarelos:"));
-    Card_Disciplina.add(lblAmarelos, "h 20!");
+    Card_Disciplina.add(lblAmarelos, "align right, gapright 10");
     
     // VERMELHOS
     Card_Disciplina.add(subTítulo("Vermelhos:"));
-    Card_Disciplina.add(lblVermelhos, "h 20!");
+    Card_Disciplina.add(lblVermelhos, "align right, gapright 10, wrap");
 
     // =========================
     // REFRESH
@@ -676,10 +766,12 @@ public class Janela_Convocado extends javax.swing.JPanel {
     panelFotodoJogador.removeAll();
 
     panelFotodoJogador.setLayout(new MigLayout(
-        "wrap 2, insets 10, gap 10 10",
+        "wrap 2, insets 3, gap 20 15",
         "[left][grow]"
     ));
-
+    
+    panelFotodoJogador.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
+    
     // 🔥 TÍTULO
     panelFotodoJogador.add(Título("Foto do Jogador"), "span 2, align center");
     panelFotodoJogador.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
@@ -723,33 +815,6 @@ public class Janela_Convocado extends javax.swing.JPanel {
     // REFRESH
     panelFotodoJogador.revalidate();
     panelFotodoJogador.repaint();
-    
-    // PANEL TAGS
-    // =========================
-    panelTags.removeAll();
-    panelTags.setLayout(new MigLayout("align center, insets 10"));
-
-    btnTodos.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnTodos);
-    btnEscolinha.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnEscolinha);
-    btnSub_13.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSub_13);
-    btnSub_15.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSub_15);
-    btnSub_17.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSub_17);
-    btnSub_20.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSub_20);
-    btnSeniores.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSeniores);
-
-
-    // =========================
-    // REFRESH
-    // =========================
-    panelTags.revalidate();
-    panelTags.repaint();
     
     }
     
@@ -868,6 +933,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
     modelo.addColumn("");
     modelo.addColumn("ID");
     modelo.addColumn("Jornadas");
+    modelo.addColumn("Escalão");
     modelo.addColumn("Nome Completo");
     modelo.addColumn("Tempo");
     modelo.addColumn("Jogos");
@@ -960,7 +1026,8 @@ private void configurarTabelaComCheckbox() throws SQLException {
 
                     modelo.removeRow(row);
 
-                    JOptionPane.showMessageDialog(null, "Eliminado com sucesso!");
+                    //JOptionPane.showMessageDialog(null, "Eliminado com sucesso!");
+                    limparCamposDadosPessoais();
                 }
             }
         }
@@ -1111,28 +1178,28 @@ private void configurarTabelaComCheckbox() throws SQLException {
      
     private void selecionarBotao(JButton botaoSelecionado) {
         
-    btnTodos.setForeground(new Color(255, 255, 255));
-    btnTodos.setBackground(Color.LIGHT_GRAY);
+    btnTodos.setForeground(new Color(75, 85, 99));
+    btnTodos.setBackground(Color.WHITE);
     
-    btnEscolinha.setForeground(new Color(255, 255, 255));
-    btnEscolinha.setBackground(Color.LIGHT_GRAY);
+    btnEscolinha.setForeground(new Color(75, 85, 99));
+    btnEscolinha.setBackground(Color.WHITE);
     
-    btnSub_13.setForeground(new Color(255, 255, 255));
-    btnSub_13.setBackground(Color.LIGHT_GRAY);
+    btnSub_13.setForeground(new Color(75, 85, 99));
+    btnSub_13.setBackground(Color.WHITE);
     
-    btnSub_15.setForeground(new Color(255, 255, 255));
-    btnSub_15.setBackground(Color.LIGHT_GRAY);
+    btnSub_15.setForeground(new Color(75, 85, 99));
+    btnSub_15.setBackground(Color.WHITE);
     
-    btnSub_17.setForeground(new Color(255, 255, 255));
-    btnSub_17.setBackground(Color.LIGHT_GRAY);
+    btnSub_17.setForeground(new Color(75, 85, 99));
+    btnSub_17.setBackground(Color.WHITE);
     
-    btnSub_20.setForeground(new Color(255, 255, 255));
-    btnSub_20.setBackground(Color.LIGHT_GRAY);
+    btnSub_20.setForeground(new Color(75, 85, 99));
+    btnSub_20.setBackground(Color.WHITE);
     
-    btnSeniores.setForeground(new Color(255, 255, 255));
-    btnSeniores.setBackground(Color.LIGHT_GRAY);
+    btnSeniores.setForeground(new Color(75, 85, 99));
+    btnSeniores.setBackground(Color.WHITE);
 
-    botaoSelecionado.setBackground(new Color(45, 59, 90)); // azul ativo
+    botaoSelecionado.setBackground(new Color(44, 98, 225)); // azul ativo
     }
     
     private void mostrarTodos() throws SQLException {
@@ -1399,7 +1466,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         panelTopo.setOpaque(false);
 
         lblCadastro_Equipa_Técnica.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        lblCadastro_Equipa_Técnica.setText("Procurar Convocados");
+        lblCadastro_Equipa_Técnica.setText("Convocados");
 
         jLabel1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel1.setText("EPOCA");
@@ -1545,43 +1612,42 @@ private void configurarTabelaComCheckbox() throws SQLException {
 
         panelTags.setOpaque(false);
 
-        btnEscolinha.setBackground(new java.awt.Color(229, 231, 235));
+        btnEscolinha.setBackground(new java.awt.Color(255, 255, 225));
         btnEscolinha.setText("Escolinha");
         btnEscolinha.setEffectColor(new java.awt.Color(255, 255, 255));
         btnEscolinha.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnEscolinha.addActionListener(this::btnEscolinhaActionPerformed);
 
-        btnSub_13.setBackground(new java.awt.Color(229, 231, 235));
+        btnSub_13.setBackground(new java.awt.Color(255, 255, 225));
         btnSub_13.setText("Sub-13");
         btnSub_13.setEffectColor(new java.awt.Color(255, 255, 255));
         btnSub_13.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnSub_13.addActionListener(this::btnSub_13ActionPerformed);
 
-        btnSub_15.setBackground(new java.awt.Color(229, 231, 235));
+        btnSub_15.setBackground(new java.awt.Color(255, 255, 225));
         btnSub_15.setText("Sub-15");
         btnSub_15.setEffectColor(new java.awt.Color(255, 255, 255));
         btnSub_15.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnSub_15.addActionListener(this::btnSub_15ActionPerformed);
 
-        btnSeniores.setBackground(new java.awt.Color(229, 231, 235));
+        btnSeniores.setBackground(new java.awt.Color(255, 255, 225));
         btnSeniores.setText("Seniores");
         btnSeniores.setEffectColor(new java.awt.Color(255, 255, 255));
         btnSeniores.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnSeniores.addActionListener(this::btnSenioresActionPerformed);
 
-        btnSub_20.setBackground(new java.awt.Color(229, 231, 235));
+        btnSub_20.setBackground(new java.awt.Color(255, 255, 225));
         btnSub_20.setText("Sub-20");
         btnSub_20.setEffectColor(new java.awt.Color(255, 255, 255));
         btnSub_20.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnSub_20.addActionListener(this::btnSub_20ActionPerformed);
 
-        btnSub_17.setBackground(new java.awt.Color(229, 231, 235));
         btnSub_17.setText("Sub-17");
         btnSub_17.setEffectColor(new java.awt.Color(255, 255, 255));
         btnSub_17.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnSub_17.addActionListener(this::btnSub_17ActionPerformed);
 
-        btnTodos.setBackground(new java.awt.Color(229, 231, 235));
+        btnTodos.setBackground(new java.awt.Color(255, 255, 225));
         btnTodos.setText("Todos");
         btnTodos.setEffectColor(new java.awt.Color(255, 255, 255));
         btnTodos.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N

@@ -185,7 +185,7 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="18" style="1"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="Procurar Convocados"/>
+                        <Property name="text" type="java.lang.String" value="Convocados"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JLabel" name="jLabel1">
@@ -383,7 +383,7 @@
                     <Component class="controle.ButtonBadges" name="btnEscolinha">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="eb" green="e7" red="e5" type="rgb"/>
+                          <Color blue="e1" green="ff" red="ff" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Escolinha"/>
                         <Property name="effectColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
@@ -400,7 +400,7 @@
                     <Component class="controle.ButtonBadges" name="btnSub_13">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="eb" green="e7" red="e5" type="rgb"/>
+                          <Color blue="e1" green="ff" red="ff" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Sub-13"/>
                         <Property name="effectColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
@@ -417,7 +417,7 @@
                     <Component class="controle.ButtonBadges" name="btnSub_15">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="eb" green="e7" red="e5" type="rgb"/>
+                          <Color blue="e1" green="ff" red="ff" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Sub-15"/>
                         <Property name="effectColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
@@ -434,7 +434,7 @@
                     <Component class="controle.ButtonBadges" name="btnSeniores">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="eb" green="e7" red="e5" type="rgb"/>
+                          <Color blue="e1" green="ff" red="ff" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Seniores"/>
                         <Property name="effectColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
@@ -451,7 +451,7 @@
                     <Component class="controle.ButtonBadges" name="btnSub_20">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="eb" green="e7" red="e5" type="rgb"/>
+                          <Color blue="e1" green="ff" red="ff" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Sub-20"/>
                         <Property name="effectColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
@@ -467,9 +467,6 @@
                     </Component>
                     <Component class="controle.ButtonBadges" name="btnSub_17">
                       <Properties>
-                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="eb" green="e7" red="e5" type="rgb"/>
-                        </Property>
                         <Property name="text" type="java.lang.String" value="Sub-17"/>
                         <Property name="effectColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -485,7 +482,7 @@
                     <Component class="controle.ButtonBadges" name="btnTodos">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="eb" green="e7" red="e5" type="rgb"/>
+                          <Color blue="e1" green="ff" red="ff" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Todos"/>
                         <Property name="effectColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">

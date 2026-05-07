@@ -1,4 +1,3 @@
-
 package janelas;
 
 import Notification.Notification;
@@ -147,6 +146,23 @@ public class Janela_Pesquisa_Equipa_Tecnica extends javax.swing.JPanel {
         panelDesign.add(panelProcurar, "center, w min(100%,700px)");
         panelDesign.add(panelTags, "center, w min(100%,700px)");
         
+         // PANEL TAGS
+        panelTags.setLayout(new MigLayout(
+        "insets 0, align center, gap 10", // 🔥 centraliza tudo
+        "[][][][][][]",  // botões com espaçamento
+        "[]"
+        ));
+       
+        panelTags.add(btnTodos, "h 50!");   
+        panelTags.add(btnEscolinha, "h 50!");
+        panelTags.add(btnSub_13, "h 50!");
+        panelTags.add(btnSub_15, "h 50!");
+        panelTags.add(btnSub_17, "h 50!");
+        panelTags.add(btnSub_20, "h 50!");
+        panelTags.add(btnSeniores, "h 50!");
+        
+        panelTags.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
+        
         JPanel panelConteudo = new JPanel(new MigLayout(
         "wrap 2, gap 15 15, insets 0",
         "[255!][grow]",
@@ -197,18 +213,18 @@ public class Janela_Pesquisa_Equipa_Tecnica extends javax.swing.JPanel {
         lblFoto.setPreferredSize(new Dimension(180, 180));
         
         // BOTÃO SELECIONAR FOTO
-        btnAtualizar.setColor2(new Color(37, 99, 235));
-        btnAtualizar.setColor1(new Color(37, 99, 235));
+        btnAtualizar.setColor2(new Color(44, 98, 225));
+        btnAtualizar.setColor1(new Color(44, 98, 225));
         btnAtualizar.setForeground(new Color(255, 255, 255));
         btnAtualizar.setRadius(30);
         
         // BOTÃO VER ARQUIVO PDF
-        btnVerArquivo.setBackground(new Color(37, 99, 235));
+        btnVerArquivo.setBackground(new Color(44, 98, 225));
         btnVerArquivo.setForeground(new Color(255, 255, 255));
         btnVerArquivo.setCursor(new Cursor(Cursor.HAND_CURSOR));
        
         // BOTÃO VER ARQUIVO PDF CONTRATO
-        btnVerArquivoContrato.setBackground(new Color(37, 99, 235));
+        btnVerArquivoContrato.setBackground(new Color(44, 98, 225));
         btnVerArquivoContrato.setForeground(new Color(255, 255, 255));
         btnVerArquivoContrato.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
@@ -407,33 +423,6 @@ public class Janela_Pesquisa_Equipa_Tecnica extends javax.swing.JPanel {
     // =========================
     panelFotoMembroTécnico.revalidate();
     panelFotoMembroTécnico.repaint();
-    
-    // PANEL TAGS
-    // =========================
-    panelTags.removeAll();
-    panelTags.setLayout(new MigLayout("align center, insets 10"));
-
-    btnTodos.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnTodos);
-    btnEscolinha.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnEscolinha);
-    btnSub_13.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSub_13);
-    btnSub_15.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSub_15);
-    btnSub_17.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSub_17);
-    btnSub_20.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSub_20);
-    btnSeniores.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSeniores);
-
-
-    // =========================
-    // REFRESH
-    // =========================
-    panelTags.revalidate();
-    panelTags.repaint();
     
     }
     
@@ -682,7 +671,8 @@ private void configurarTabelaComCheckbox() throws SQLException {
 
                     modelo.removeRow(row);
 
-                    JOptionPane.showMessageDialog(null, "Eliminado com sucesso!");
+                    //JOptionPane.showMessageDialog(null, "Eliminado com sucesso!");
+                    limparCamposDadosPessoais();
                 }
             }
         }
@@ -807,28 +797,28 @@ private void configurarTabelaComCheckbox() throws SQLException {
     
      private void selecionarBotao(JButton botaoSelecionado) {
         
-    btnTodos.setForeground(new Color(255, 255, 255));
-    btnTodos.setBackground(Color.LIGHT_GRAY);
+    btnTodos.setForeground(new Color(75, 85, 99));
+    btnTodos.setBackground(Color.WHITE);
     
-    btnEscolinha.setForeground(new Color(255, 255, 255));
-    btnEscolinha.setBackground(Color.LIGHT_GRAY);
+    btnEscolinha.setForeground(new Color(75, 85, 99));
+    btnEscolinha.setBackground(Color.WHITE);
     
-    btnSub_13.setForeground(new Color(255, 255, 255));
-    btnSub_13.setBackground(Color.LIGHT_GRAY);
+    btnSub_13.setForeground(new Color(75, 85, 99));
+    btnSub_13.setBackground(Color.WHITE);
     
-    btnSub_15.setForeground(new Color(255, 255, 255));
-    btnSub_15.setBackground(Color.LIGHT_GRAY);
+    btnSub_15.setForeground(new Color(75, 85, 99));
+    btnSub_15.setBackground(Color.WHITE);
     
-    btnSub_17.setForeground(new Color(255, 255, 255));
-    btnSub_17.setBackground(Color.LIGHT_GRAY);
+    btnSub_17.setForeground(new Color(75, 85, 99));
+    btnSub_17.setBackground(Color.WHITE);
     
-    btnSub_20.setForeground(new Color(255, 255, 255));
-    btnSub_20.setBackground(Color.LIGHT_GRAY);
+    btnSub_20.setForeground(new Color(75, 85, 99));
+    btnSub_20.setBackground(Color.WHITE);
     
-    btnSeniores.setForeground(new Color(255, 255, 255));
-    btnSeniores.setBackground(Color.LIGHT_GRAY);
+    btnSeniores.setForeground(new Color(75, 85, 99));
+    btnSeniores.setBackground(Color.WHITE);
 
-    botaoSelecionado.setBackground(new Color(45, 59, 90)); // azul ativo
+    botaoSelecionado.setBackground(new Color(44, 98, 225)); // azul ativo
     }
     
     private void mostrarTodos() throws SQLException {
@@ -1076,7 +1066,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         lblCadastro_Equipa_Técnica.setText("Procurar Equipa Técnica");
 
         jLabel1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel1.setText("EPOCA");
+        jLabel1.setText("ÉPOCA");
 
         lblEpoca.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
 

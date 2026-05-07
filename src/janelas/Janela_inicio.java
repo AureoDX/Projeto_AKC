@@ -1,5 +1,6 @@
 package janelas;
 
+import com.formdev.flatlaf.extras.FlatSVGIcon;
 import conexaoBD.ConnectionFactory;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -13,6 +14,7 @@ import java.sql.SQLException;
 import java.text.ParseException;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.JSeparator;
 import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
@@ -25,7 +27,7 @@ public class Janela_inicio extends javax.swing.JPanel {
         initComponents();
         setOpaque(false);
         
-         SwingUtilities.invokeLater(() -> {
+        SwingUtilities.invokeLater(() -> {
         carregarDashboard();
         });
         
@@ -42,37 +44,18 @@ public class Janela_inicio extends javax.swing.JPanel {
          // PANEL CENTRAL (CONTÊINER PRINCIPAL)
          
         panelCentral.setLayout(new MigLayout(
-        "wrap 1, insets 0, align center top", // 🔥 1 coluna, tudo centralizado
-        "[min(100%,900px), center]",         // largura limitada e central
-        "[]30[]"                             // duas linhas com espaçamento
+        "wrap 1, insets 20 20 20 20, fillx",
+        "[left, grow]",
+        "[]20[]"
         ));
         
         panelCentral.setOpaque(false);
         
-        // PANEL CARD PRINCIPAL
-        String campo = "w min(100%,900px)";
-       panelCard_Principal.setLayout(new MigLayout(
-       "wrap 2, insets 10, gap 10, align center",
-       "[grow, fill][grow, fill]",
-       "[]20[]0[]"
-       ));
-       
-        panelCard_Principal.setBackground(Color.WHITE);
-        panelCard_Principal.setGradientColor(Color.WHITE);
-       
-        panelCentral.add(subTítulo("Início"), "growx");
-        panelCentral.add(panelTags, "growx, alignx center, gap top 0");
-        panelCentral.add(panelCard_Principal, "grow, align center, gapy 40");
-
-        // ADICIONANDO COMPONENTES
-        panelCard_Principal.add(Card_Cadastro_Jogadores, campo);
-        panelCard_Principal.add(Card_Equipe_Técnica, campo);
-        //panelCard_Principal.add(Card_Pesquise_e_Busca, "h 150!, grow");
-
-        //panelCard_Principal.add(Card_Provincial, "h 150!, grow");
-        panelCard_Principal.add(Card_Torneio, campo);
-        panelCard_Principal.add(Card_Convocados, campo);
+        JLabel lblinicio = new JLabel("Início");
+        lblinicio.setFont(new Font("Poppins", Font.BOLD, 24));
         
+        panelCentral.add(lblinicio, "cell 0 0, align left top");      
+    
         // PANEL TAGS
         panelTags.setLayout(new MigLayout(
         "insets 0, align center, gap 10", // 🔥 centraliza tudo
@@ -80,8 +63,7 @@ public class Janela_inicio extends javax.swing.JPanel {
         "[]"
         ));
        
-        panelTags.add(btnTodos, "h 50!");
-       
+        panelTags.add(btnTodos, "h 50!");       
         panelTags.add(btnEscolinha, "h 50!");
         panelTags.add(btnSub_13, "h 50!");
         panelTags.add(btnSub_15, "h 50!");
@@ -89,78 +71,157 @@ public class Janela_inicio extends javax.swing.JPanel {
         panelTags.add(btnSub_20, "h 50!");
         panelTags.add(btnSeniores, "h 50!");
         
+        panelCentral.add(panelTags, "center, growx, wmin 300, wmax 900");
         panelTags.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
+        
+         // =========================
+        // PANEL DOS CARDS
+        // =========================
+        JPanel panelLinhaCards = new JPanel();
+
+        panelLinhaCards.setOpaque(false);
+
+        panelLinhaCards.setLayout(new MigLayout(
+            "insets 0, gap 15, fillx",
+            "[grow, fill][grow, fill]", // 🔥 2 colunas
+            "[][]"
+        ));
+
+        // =========================
+        // TAMANHO PADRÃO
+        // =========================
+        Dimension tamanhoCard = new Dimension(250, 180);
+
+        Card_Cadastro_Jogadores.setPreferredSize(tamanhoCard);
+        Card_Equipe_Técnica.setPreferredSize(tamanhoCard);
+        Card_Torneio.setPreferredSize(tamanhoCard);
+        Card_Provincial.setPreferredSize(tamanhoCard);
+
+        // =========================
+        // CARDS
+        // =========================
+        panelLinhaCards.add(Card_Cadastro_Jogadores, "center, w min(100%,700px)");
+        panelLinhaCards.add(Card_Equipe_Técnica, "w min(100%,700px), wrap");
+
+        panelLinhaCards.add(Card_Torneio, "center, w min(100%,700px)");
+        panelLinhaCards.add(Card_Provincial, "center, w min(100%,700px)");
+
+        // =========================
+        // ADD NO PANEL CENTRAL
+        // =========================
+        panelCentral.add(panelLinhaCards,"growx, wmin 300, wmax 900, gaptop 20");
         
         // COLORIR OS CARDS COLOR E GRADIENT
         
         // CARD CADASTRO JOGADORES
         
-        Card_Cadastro_Jogadores.setBackground(new Color(45, 59, 90));
-        Card_Cadastro_Jogadores.setGradientColor(new Color(45, 59, 100));
+        Card_Cadastro_Jogadores.setBackground(new Color(255, 255, 255));
+        Card_Cadastro_Jogadores.setGradientColor(new Color(255, 255, 255));
         
         // CARD EQUIPE TÉCNICA
         
-        Card_Equipe_Técnica.setBackground(new Color(45, 59, 120));
-        Card_Equipe_Técnica.setGradientColor(new Color(45, 59, 130));
+        Card_Equipe_Técnica.setBackground(new Color(255, 255, 255));
+        Card_Equipe_Técnica.setGradientColor(new Color(255, 255, 255));
           
         // CARD TORNEIO
         
-        Card_Torneio.setBackground(new Color(45, 59, 90));
-        Card_Torneio.setGradientColor(new Color(45, 59, 100));
+        Card_Torneio.setBackground(new Color(255, 255, 255));
+        Card_Torneio.setGradientColor(new Color(255, 255, 255));
         
         // CARD CONVOCADOS
         
-        Card_Convocados.setBackground(new Color(45, 59, 120));
-        Card_Convocados.setGradientColor(new Color(45, 59, 130));
+        Card_Provincial.setBackground(new Color(255, 255, 255));
+        Card_Provincial.setGradientColor(new Color(255, 255, 255));
         
+        //==============================================================
         
-        // BOTÃO CARD CADASTRO JOGADORES
+        // CARD REDONDO
         
-        btnCad_Jogadores.setBackground(new Color(252, 206, 146));
-        btnCad_Jogadores.setForeground(new Color(255, 255, 255));
-        //btnCad_Jogadores.setFont(new Font("Poppins", Font.BOLD, 18));
+        Card_Redondo_Jogadores.setBackground(new Color(46, 95, 223));
+        Card_Redondo_Jogadores.setGradientColor(new Color(44, 98, 225));
         
-        criarCard();
+        // CARD EQUIPE TÉCNICA
+        
+        Card_Redondo_Staff.setBackground(new Color(99, 99, 217));
+        Card_Redondo_Staff.setGradientColor(new Color(98, 98, 220));
+          
+        // CARD TORNEIO
+        
+        Card_Redondo_Torneio.setBackground(new Color(254, 159, 67));
+        Card_Redondo_Torneio.setGradientColor(new Color(253, 159, 66));
+        
+        // CARD CONVOCADOS
+        
+        Card_Redondo_Provincial.setBackground(new Color(79, 171, 123));
+        Card_Redondo_Provincial.setGradientColor(new Color(78, 172, 123));
+        
         atualizarTotalJogadores("Todos");
         atualizarTotalEquipe("Todos");
         atualizarTotalConvocados("Todos");
+        atualizarTotalConvocadosTorneio("Todos");
         
-        lblTotal_Cadastro.setForeground(new Color(255, 255, 255)); // cor padrão
-        lblTotal_Cadastro.setFont(new Font("Poppins", Font.BOLD, 32));
+        criarCardJogadores();
+        criarCardStaff();
+        criarCardTorneio();
+        criarCardProvincial();
         
-        lblTotal_Equipe.setForeground(new Color(255, 255, 255)); // cor padrão
-        lblTotal_Equipe.setFont(new Font("Poppins", Font.BOLD, 32));
+        lblTotal_Cadastro.setForeground(new Color(75, 85, 99)); // cor padrão
+        lblTotal_Cadastro.setFont(new Font("Poppins", Font.BOLD, 24));
         
-        lblTotal_Torneio.setForeground(new Color(255, 255, 255)); // cor padrão
-        lblTotal_Torneio.setFont(new Font("Poppins", Font.BOLD, 32));
+        lblTotal_Equipe.setForeground(new Color(75, 85, 99)); // cor padrão
+        lblTotal_Equipe.setFont(new Font("Poppins", Font.BOLD, 24));
         
-        lblTotal_Convocados.setForeground(new Color(255, 255, 255)); // cor padrão
-        lblTotal_Convocados.setFont(new Font("Poppins", Font.BOLD, 32));
+        lblTotal_Torneio.setForeground(new Color(75, 85, 99)); // cor padrão
+        lblTotal_Torneio.setFont(new Font("Poppins", Font.BOLD, 24));
+        
+        lblTotal_Convocados.setForeground(new Color(75, 85, 99)); // cor padrão
+        lblTotal_Convocados.setFont(new Font("Poppins", Font.BOLD, 24));
         
         selecionarBotao(btnTodos);
         
-       // botãoTags();
         configurarBotoesFiltro();
         
-        Card_Cadastro_Jogadores.setRoundTopLeft(0);
-        Card_Cadastro_Jogadores.setRoundTopRight(25);
-        Card_Cadastro_Jogadores.setRoundBottomLeft(25);
-        Card_Cadastro_Jogadores.setRoundBottomRight(0);
+        Card_Cadastro_Jogadores.setRoundTopLeft(10);
+        Card_Cadastro_Jogadores.setRoundTopRight(10);
+        Card_Cadastro_Jogadores.setRoundBottomLeft(10);
+        Card_Cadastro_Jogadores.setRoundBottomRight(10);
         
-        Card_Equipe_Técnica.setRoundTopLeft(0);
-        Card_Equipe_Técnica.setRoundTopRight(25);
-        Card_Equipe_Técnica.setRoundBottomLeft(25);
-        Card_Equipe_Técnica.setRoundBottomRight(0);
+        Card_Equipe_Técnica.setRoundTopLeft(10);
+        Card_Equipe_Técnica.setRoundTopRight(10);
+        Card_Equipe_Técnica.setRoundBottomLeft(10);
+        Card_Equipe_Técnica.setRoundBottomRight(10);
         
-        Card_Torneio.setRoundTopLeft(0);
-        Card_Torneio.setRoundTopRight(25);
-        Card_Torneio.setRoundBottomLeft(25);
-        Card_Torneio.setRoundBottomRight(0);
+        Card_Torneio.setRoundTopLeft(10);
+        Card_Torneio.setRoundTopRight(10);
+        Card_Torneio.setRoundBottomLeft(10);
+        Card_Torneio.setRoundBottomRight(10);
         
-        Card_Convocados.setRoundTopLeft(0);
-        Card_Convocados.setRoundTopRight(25);
-        Card_Convocados.setRoundBottomLeft(25);
-        Card_Convocados.setRoundBottomRight(0);
+        Card_Provincial.setRoundTopLeft(10);
+        Card_Provincial.setRoundTopRight(10);
+        Card_Provincial.setRoundBottomLeft(10);
+        Card_Provincial.setRoundBottomRight(10);
+        
+        // CARD REDONDO ==========================
+        
+        Card_Redondo_Jogadores.setRoundTopLeft(50);
+        Card_Redondo_Jogadores.setRoundTopRight(50);
+        Card_Redondo_Jogadores.setRoundBottomLeft(50);
+        Card_Redondo_Jogadores.setRoundBottomRight(50);
+        
+        Card_Redondo_Staff.setRoundTopLeft(50);
+        Card_Redondo_Staff.setRoundTopRight(50);
+        Card_Redondo_Staff.setRoundBottomLeft(50);
+        Card_Redondo_Staff.setRoundBottomRight(50);
+        
+        Card_Redondo_Torneio.setRoundTopLeft(50);
+        Card_Redondo_Torneio.setRoundTopRight(50);
+        Card_Redondo_Torneio.setRoundBottomLeft(50);
+        Card_Redondo_Torneio.setRoundBottomRight(50);
+        
+        Card_Redondo_Provincial.setRoundTopLeft(50);
+        Card_Redondo_Provincial.setRoundTopRight(50);
+        Card_Redondo_Provincial.setRoundBottomLeft(50);
+        Card_Redondo_Provincial.setRoundBottomRight(50);
         
     }
     
@@ -249,6 +310,34 @@ public class Janela_inicio extends javax.swing.JPanel {
         ex.printStackTrace();
     }
 }
+   
+   private void atualizarTotalConvocadosTorneio(String escalao) {
+
+    int total = 0;
+
+    String sql = escalao.equalsIgnoreCase("Todos")
+            ? "SELECT COUNT(*) AS total FROM tbl_cad_torneio"
+            : "SELECT COUNT(*) AS total FROM tbl_cad_torneio WHERE escalao = ? COLLATE NOCASE";
+
+    try (Connection conn = ConnectionFactory.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        if (!escalao.equalsIgnoreCase("Todos")) {
+            stmt.setString(1, escalao);
+        }
+
+        try (ResultSet rst = stmt.executeQuery()) {
+            if (rst.next()) {
+                total = rst.getInt("total");
+            }
+        }
+
+        lblTotal_Torneio.setText(String.valueOf(total));
+
+    } catch (SQLException ex) {
+        ex.printStackTrace();
+    }
+}
    private void carregarDashboard() {
 
     new SwingWorker<Void, Void>() {
@@ -259,6 +348,7 @@ public class Janela_inicio extends javax.swing.JPanel {
             atualizarTotalJogadores("Todos");
             atualizarTotalEquipe("Todos");
             atualizarTotalConvocados("Todos");
+            atualizarTotalConvocadosTorneio("Todos");
 
             return null;
         }
@@ -285,156 +375,35 @@ public class Janela_inicio extends javax.swing.JPanel {
         atualizarTotalJogadores(categoria);
         atualizarTotalEquipe(categoria);
         atualizarTotalConvocados(categoria);
+        atualizarTotalConvocadosTorneio(categoria);
 
     });
     }
     
-    private void botãoTags() {
-        // ESCOLINHA
-        
-        btnEscolinha.addActionListener(e -> {
-        selecionarBotao(btnEscolinha);
-        btnEscolinha.setEffectColor(new Color(45, 59, 90));
-        atualizarTotalJogadores("Escolinha");
-        });
-        
-        btnEscolinha.addActionListener(e -> {
-        selecionarBotao(btnEscolinha);
-        atualizarTotalEquipe("Escolinha");
-        });
-        
-        btnEscolinha.addActionListener(e -> {
-        selecionarBotao(btnEscolinha);
-        atualizarTotalConvocados("Escolinha");
-        });
-        //-------------------------------------
-        // SUB-13
-        
-         btnSub_13.addActionListener(e -> {
-        selecionarBotao(btnSub_13);
-        atualizarTotalJogadores("Sub-13");
-        });
-        
-        btnSub_13.addActionListener(e -> {
-        selecionarBotao(btnSub_13);
-        atualizarTotalEquipe("Sub-13");
-        });
-        
-        btnSub_13.addActionListener(e -> {
-        selecionarBotao(btnSub_13);
-        atualizarTotalConvocados("Sub-13");
-        });
-        //------------------------------------
-        // SUB-15
-        
-        btnSub_15.addActionListener(e -> {
-        selecionarBotao(btnSub_15);
-        atualizarTotalJogadores("Sub-15");
-        });
-        
-        btnSub_15.addActionListener(e -> {
-        selecionarBotao(btnSub_15);
-        atualizarTotalEquipe("Sub-15");
-        });
-        
-        btnSub_15.addActionListener(e -> {
-        selecionarBotao(btnSub_15);
-        atualizarTotalConvocados("Sub-15");
-        });
-        //------------------------------------
-        
-        // SENIORES
-                      
-        btnSeniores.addActionListener(e -> {
-        selecionarBotao(btnSeniores);
-        atualizarTotalJogadores("Seniores");
-        });
-        
-        btnSeniores.addActionListener(e -> {
-        selecionarBotao(btnSeniores);
-        atualizarTotalEquipe("Seniores");
-        });
-        
-        btnSeniores.addActionListener(e -> {
-        selecionarBotao(btnSeniores);
-        atualizarTotalConvocados("Seniores");
-        });
-        //------------------------------------
-        // SUB-20
-        
-        btnSub_20.addActionListener(e -> {
-        selecionarBotao(btnSub_20);
-        atualizarTotalJogadores("Sub-20");
-        });
-        
-        btnSub_20.addActionListener(e -> {
-        selecionarBotao(btnSub_20);
-        atualizarTotalEquipe("Sub-20");
-        });
-        
-        btnSub_20.addActionListener(e -> {
-        selecionarBotao(btnSub_20);
-        atualizarTotalConvocados("Sub-20");
-        });
-        //---------------------------------
-        // SUB-17
-        
-        btnSub_17.addActionListener(e -> {
-        selecionarBotao(btnSub_17);
-        atualizarTotalJogadores("Sub-17");
-        });
-        
-        btnSub_17.addActionListener(e -> {
-        selecionarBotao(btnSub_17);
-        atualizarTotalEquipe("Sub-17");
-        });
-        
-        btnSub_17.addActionListener(e -> {
-        selecionarBotao(btnSub_17);
-        atualizarTotalConvocados("Sub-17");
-        });
-        //---------------------------------
-        // TODOS
-        
-         btnTodos.addActionListener(e -> {
-        selecionarBotao(btnTodos);
-        atualizarTotalJogadores("Todos");
-        });
-        
-        btnTodos.addActionListener(e -> {
-        selecionarBotao(btnTodos);
-        atualizarTotalEquipe("Todos");
-        });
-        
-        btnTodos.addActionListener(e -> {
-        selecionarBotao(btnTodos);
-        atualizarTotalConvocados("Todos");
-        });
-}
     private void selecionarBotao(JButton botaoSelecionado) {
         
-    btnTodos.setForeground(new Color(255, 255, 255));
-    btnTodos.setBackground(Color.LIGHT_GRAY);
+    btnTodos.setForeground(new Color(75, 85, 99));
+    btnTodos.setBackground(Color.WHITE);
     
-    btnEscolinha.setForeground(new Color(255, 255, 255));
-    btnEscolinha.setBackground(Color.LIGHT_GRAY);
+    btnEscolinha.setForeground(new Color(75, 85, 99));
+    btnEscolinha.setBackground(Color.WHITE);
     
-    btnSub_13.setForeground(new Color(255, 255, 255));
-    btnSub_13.setBackground(Color.LIGHT_GRAY);
+    btnSub_13.setForeground(new Color(75, 85, 99));
+    btnSub_13.setBackground(Color.WHITE);
     
-    btnSub_15.setForeground(new Color(255, 255, 255));
-    btnSub_15.setBackground(Color.LIGHT_GRAY);
+    btnSub_15.setForeground(new Color(75, 85, 99));
+    btnSub_15.setBackground(Color.WHITE);
     
-    btnSub_17.setForeground(new Color(255, 255, 255));
-    btnSub_17.setBackground(Color.LIGHT_GRAY);
+    btnSub_17.setForeground(new Color(75, 85, 99));
+    btnSub_17.setBackground(Color.WHITE);
     
-    btnSub_20.setForeground(new Color(255, 255, 255));
-    btnSub_20.setBackground(Color.LIGHT_GRAY);
+    btnSub_20.setForeground(new Color(75, 85, 99));
+    btnSub_20.setBackground(Color.WHITE);
     
-    btnSeniores.setForeground(new Color(255, 255, 255));
-    btnSeniores.setBackground(Color.LIGHT_GRAY);
+    btnSeniores.setForeground(new Color(75, 85, 99));
+    btnSeniores.setBackground(Color.WHITE);
 
-    botaoSelecionado.setBackground(new Color(45, 59, 90)); // azul ativo
+    botaoSelecionado.setBackground(new Color(44, 98, 225)); // azul ativo
 }
     
     public void abrirCadastroJogador() throws SQLException, ParseException {
@@ -446,14 +415,14 @@ public class Janela_inicio extends javax.swing.JPanel {
     
      private JLabel Título(String texto) {
     JLabel label = new JLabel(texto);
-    label.setForeground(new Color(255, 255, 255)); // cor padrão
-    label.setFont(new Font("Poppins", Font.BOLD, 24));
+    label.setForeground(new Color(75, 85, 99)); // cor padrão
+    label.setFont(new Font("Poppins", Font.BOLD, 19));
     return label;
-}
+    }
      private JLabel subTítulo(String texto) {
     JLabel label = new JLabel(texto);
-    label.setForeground(new Color(31, 41, 55)); // cor padrão
-    label.setFont(new Font("Poppins", Font.PLAIN, 24));
+    label.setForeground(new Color(190, 195, 205)); // cor padrão
+    label.setFont(new Font("Poppins", Font.BOLD, 15));
     return label;
     }
     
@@ -463,214 +432,323 @@ public class Janela_inicio extends javax.swing.JPanel {
     s.setForeground(new Color(220, 220, 220));
     return s;
     }
-    
-    private void criarCard () {
+  
+  private void criarCardJogadores() {
 
-     // PANEL CARD CADASTRO DOS JOGADORES
-    // =========================
     Card_Cadastro_Jogadores.removeAll();
 
+    // 🔥 aumenta espaço horizontal entre colunas
     Card_Cadastro_Jogadores.setLayout(new MigLayout(
-        "wrap 2, insets 10, gap 10",
-        "[80!][grow]",   // 🔥 imagem menor (80px)
-        "[][][]"         
+        "insets 18, fillx, gap 30",
+        "[100!][grow]",
+        "[grow]"
     ));
 
-    // 🔥 Ajustar tamanho da imagem
-    lblFoto_Cadastro_Jogadores.setPreferredSize(new Dimension(80, 70));
+    // =========================
+    // CARD REDONDO ÍCONE
+    // =========================
+    Card_Redondo_Jogadores.removeAll();
 
-    // FOTO (lado esquerdo)
-    Card_Cadastro_Jogadores.add(lblFoto_Cadastro_Jogadores, "spany 2, aligny center");
+    Card_Redondo_Jogadores.setLayout(new MigLayout(
+        "insets 0, align center center",
+        "[grow]",
+        "[grow]"
+    ));
 
-    // TÍTULO
-    //Card_Cadastro_Jogadores.add(Título(""), "align left");
-    Card_Cadastro_Jogadores.add(lblTotal_Cadastro, "align left");
-    Card_Cadastro_Jogadores.add(Título("Jogadores"), "align left");
+    Dimension tamanhoCirculo = new Dimension(100, 100);
 
-    // SUBTÍTULO (mais próximo do título)
-    //Card_Cadastro_Jogadores.add(Título("de Jogadores"), "align left, gaptop -5");
+    Card_Redondo_Jogadores.setPreferredSize(tamanhoCirculo);
+    Card_Redondo_Jogadores.setMinimumSize(tamanhoCirculo);
+    Card_Redondo_Jogadores.setMaximumSize(tamanhoCirculo);
+
+    Card_Redondo_Jogadores.setOpaque(false);
+
+    // =========================
+    // SVG ICON
+    // =========================
+    FlatSVGIcon iconJogador = new FlatSVGIcon(
+        "icons_inicio/jogadores.svg",
+        32,
+        32
+    );
+
+    JLabel lblIcon = new JLabel(iconJogador);
+
+    Card_Redondo_Jogadores.add(lblIcon, "align center center");
+
+    // =========================
+    // PAINEL TEXTO
+    // =========================
+    JPanel panelTexto = new JPanel();
+
+    panelTexto.setOpaque(false);
+
+    panelTexto.setLayout(new MigLayout(
+        "wrap 1, insets 0, gap 5",
+        "[left]"
+    ));
+
+    panelTexto.add(lblTotal_Cadastro, "align left");
+    panelTexto.add(Título("Jogadores"), "align left, wrap");
+    panelTexto.add(subTítulo("Plantel activo"), "align center, gaptop 2");
     
-    
-    //Card_Cadastro_Jogadores.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
+    Card_Cadastro_Jogadores.add(panelTexto);
 
-    // 🔥 BOTÃO ocupando toda largura
-    //Card_Cadastro_Jogadores.add(btnCad_Jogadores, "span 2, growx, h 40!");
+    // =========================
+    // ADD COMPONENTES
+    // =========================
+    Card_Cadastro_Jogadores.add(
+        Card_Redondo_Jogadores,
+        "align left center"
+    );
+
+    Card_Cadastro_Jogadores.add(
+        panelTexto,
+        "growx, align left center"
+    );
 
     Card_Cadastro_Jogadores.revalidate();
     Card_Cadastro_Jogadores.repaint();
-    
-     // PANEL CARD EQUIPE TÉCNICA
-    // =========================
+    }
+  
+  private void criarCardStaff() {
+
     Card_Equipe_Técnica.removeAll();
 
+    // 🔥 aumenta espaço horizontal entre colunas
     Card_Equipe_Técnica.setLayout(new MigLayout(
-        "wrap 2, insets 10, gap 10",
-        "[80!][grow]",   // 🔥 imagem menor (80px)
-        "[][][]"         
+        "insets 18, fillx, gap 30",
+        "[100!][grow]",
+        "[grow]"
     ));
 
-    // 🔥 Ajustar tamanho da imagem
-    lblFoto_Equipe_Técnica.setPreferredSize(new Dimension(80, 70));
+    // =========================
+    // CARD REDONDO ÍCONE
+    // =========================
+    Card_Redondo_Staff.removeAll();
 
-    // FOTO (lado esquerdo)
-    Card_Equipe_Técnica.add(lblFoto_Equipe_Técnica, "spany 2, aligny center");
+    Card_Redondo_Staff.setLayout(new MigLayout(
+        "insets 0, align center center",
+        "[grow]",
+        "[grow]"
+    ));
 
-    // TÍTULO
-    Card_Equipe_Técnica.add(lblTotal_Equipe, "align left");
-    Card_Equipe_Técnica.add(Título("Staff"), "align left");
+    Dimension tamanhoCirculo = new Dimension(100, 100);
 
-    // SUBTÍTULO (mais próximo do título)
-   /* Card_Equipe_Técnica.add(Título("Técnica"), "align center, gaptop -5");
-    Card_Equipe_Técnica.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
+    Card_Redondo_Staff.setPreferredSize(tamanhoCirculo);
+    Card_Redondo_Staff.setMinimumSize(tamanhoCirculo);
+    Card_Redondo_Staff.setMaximumSize(tamanhoCirculo);
 
-    // 🔥 BOTÃO ocupando toda largura
-    Card_Equipe_Técnica.add(btnEquipe_Técnica, "span 2, growx, h 40!");*/
+    Card_Redondo_Staff.setOpaque(false);
+
+    // =========================
+    // SVG ICON
+    // =========================
+    FlatSVGIcon iconJogador = new FlatSVGIcon(
+        "icons_inicio/staff.svg",
+        32,
+        32
+    );
+
+    JLabel lblIcon = new JLabel(iconJogador);
+
+    Card_Redondo_Staff.add(lblIcon, "align center center");
+
+    // =========================
+    // PAINEL TEXTO
+    // =========================
+    JPanel panelTexto = new JPanel();
+
+    panelTexto.setOpaque(false);
+
+    panelTexto.setLayout(new MigLayout(
+        "wrap 1, insets 0, gap 5",
+        "[left]"
+    ));
+
+    panelTexto.add(lblTotal_Equipe, "align left");
+    panelTexto.add(Título("Staff"), "align left, wrap");
+    panelTexto.add(subTítulo("Membros da Equipa"), "align center, gaptop 2");
+    
+    Card_Equipe_Técnica.add(panelTexto);
+
+    // =========================
+    // ADD COMPONENTES
+    // =========================
+    Card_Equipe_Técnica.add(
+        Card_Redondo_Staff,
+        "align left center"
+    );
+
+    Card_Equipe_Técnica.add(
+        panelTexto,
+        "growx, align left center"
+    );
 
     Card_Equipe_Técnica.revalidate();
     Card_Equipe_Técnica.repaint();
-    
-     // PANEL CARD PESQUISE E BUSCA
-    // =========================
-    /*Card_Pesquise_e_Busca.removeAll();
+    }
+  
+  private void criarCardTorneio() {
 
-    Card_Pesquise_e_Busca.setLayout(new MigLayout(
-        "wrap 2, insets 10, gap 10",
-        "[80!][grow]",   // 🔥 imagem menor (80px)
-        "[][][]"         
-    ));
-
-    // 🔥 Ajustar tamanho da imagem
-    lblFoto_Pesquise_e_Busca.setPreferredSize(new Dimension(80, 70));
-
-    // FOTO (lado esquerdo)
-    Card_Pesquise_e_Busca.add(lblFoto_Pesquise_e_Busca, "spany 2, aligny center");
-
-    // TÍTULO
-    Card_Pesquise_e_Busca.add(Título("Pesquise"), "align left, gapbottom 0");
-
-    // SUBTÍTULO (mais próximo do título)
-    Card_Pesquise_e_Busca.add(Título("E Busca"), "align left, gaptop -5");
-    Card_Pesquise_e_Busca.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
-
-    // 🔥 BOTÃO ocupando toda largura
-    Card_Pesquise_e_Busca.add(comboPesquise, "span 2, growx, h 40!");
-
-    Card_Pesquise_e_Busca.revalidate();
-    Card_Pesquise_e_Busca.repaint();*/
-    
-     // PANEL CARD CAMPEONATO PROVINCIAL
-    // =========================
-    /*Card_Provincial.removeAll();
-
-    Card_Provincial.setLayout(new MigLayout(
-        "wrap 2, insets 10, gap 10",
-        "[80!][grow]",   // 🔥 imagem menor (80px)
-        "[][][]"         
-    ));
-
-    // 🔥 Ajustar tamanho da imagem
-    lblFoto_Provincial.setPreferredSize(new Dimension(80, 70));
-
-    // FOTO (lado esquerdo)
-    Card_Provincial.add(lblFoto_Provincial, "spany 2, aligny center");
-
-    // TÍTULO
-    Card_Provincial.add(Título("Campeonato"), "align left, gapbottom 0");
-
-    // SUBTÍTULO (mais próximo do título)
-    Card_Provincial.add(Título("Provincial"), "align left, gaptop -5");
-    Card_Provincial.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
-
-    // 🔥 BOTÃO ocupando toda largura
-    Card_Provincial.add(btnProvincial, "span 2, growx, h 40!");
-
-    Card_Provincial.revalidate();
-    Card_Provincial.repaint();*/
-    
-     // PANEL CARD TORNEIO
-    // =========================
     Card_Torneio.removeAll();
 
+    // 🔥 aumenta espaço horizontal entre colunas
     Card_Torneio.setLayout(new MigLayout(
-        "wrap 2, insets 10, gap 10",
-        "[80!][grow]",   // 🔥 imagem menor (80px)
-        "[][][]"         
+        "insets 18, fillx, gap 30",
+        "[100!][grow]",
+        "[grow]"
     ));
 
-    // 🔥 Ajustar tamanho da imagem
-    lblFoto_Torneio.setPreferredSize(new Dimension(80, 70));
+    // =========================
+    // CARD REDONDO ÍCONE
+    // =========================
+    Card_Redondo_Torneio.removeAll();
 
-    // FOTO (lado esquerdo)
-    Card_Torneio.add(lblFoto_Torneio, "spany 2, aligny center");
+    Card_Redondo_Torneio.setLayout(new MigLayout(
+        "insets 0, align center center",
+        "[grow]",
+        "[grow]"
+    ));
 
-    // TÍTULO
-    Card_Torneio.add(lblTotal_Torneio, "span 2, align left");
-    Card_Torneio.add(Título("Torneio"), "align left, gapbottom 0");
-    /*Card_Torneio.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
+    Dimension tamanhoCirculo = new Dimension(100, 100);
 
-    // 🔥 BOTÃO ocupando toda largura
-    Card_Torneio.add(btnTorneio, "span 2, growx, h 40!");*/
+    Card_Redondo_Torneio.setPreferredSize(tamanhoCirculo);
+    Card_Redondo_Torneio.setMinimumSize(tamanhoCirculo);
+    Card_Redondo_Torneio.setMaximumSize(tamanhoCirculo);
+
+    Card_Redondo_Torneio.setOpaque(false);
+
+    // =========================
+    // SVG ICON
+    // =========================
+    FlatSVGIcon iconJogador = new FlatSVGIcon(
+        "icons_inicio/torneio.svg",
+        32,
+        32
+    );
+
+    JLabel lblIcon = new JLabel(iconJogador);
+
+    Card_Redondo_Torneio.add(lblIcon, "align center center");
+
+    // =========================
+    // PAINEL TEXTO
+    // =========================
+    JPanel panelTexto = new JPanel();
+
+    panelTexto.setOpaque(false);
+
+    panelTexto.setLayout(new MigLayout(
+        "wrap 1, insets 0, gap 5",
+        "[left]"
+    ));
+
+    panelTexto.add(lblTotal_Torneio, "align left");
+    panelTexto.add(Título("Torneio"), "align left, wrap");
+    panelTexto.add(subTítulo("Convocados"), "align center, gaptop 2");
+    
+    Card_Torneio.add(panelTexto);
+
+    // =========================
+    // ADD COMPONENTES
+    // =========================
+    Card_Torneio.add(
+        Card_Redondo_Torneio,
+        "align left center"
+    );
+
+    Card_Torneio.add(
+        panelTexto,
+        "growx, align left center"
+    );
 
     Card_Torneio.revalidate();
     Card_Torneio.repaint();
-    
-     // PANEL CARD CONVOCADOS
-    // =========================
-    Card_Convocados.removeAll();
+    }
+  
+  private void criarCardProvincial() {
 
-    Card_Convocados.setLayout(new MigLayout(
-        "wrap 2, insets 10, gap 10",
-        "[80!][grow]",   // 🔥 imagem menor (80px)
-        "[][][]"         
+    Card_Provincial.removeAll();
+
+    // 🔥 aumenta espaço horizontal entre colunas
+    Card_Provincial.setLayout(new MigLayout(
+        "insets 18, fillx, gap 30",
+        "[100!][grow]",
+        "[grow]"
     ));
 
-    // 🔥 Ajustar tamanho da imagem
-    lblFoto_Convocados.setPreferredSize(new Dimension(80, 70));
+    // =========================
+    // CARD REDONDO ÍCONE
+    // =========================
+    Card_Redondo_Provincial.removeAll();
 
-    // FOTO (lado esquerdo)
-    Card_Convocados.add(lblFoto_Convocados, "spany 2, aligny center");
+    Card_Redondo_Provincial.setLayout(new MigLayout(
+        "insets 0, align center center",
+        "[grow]",
+        "[grow]"
+    ));
 
-    // TÍTULO
-    Card_Convocados.add(lblTotal_Convocados, "span 2, align left");
-    Card_Convocados.add(Título("Convocados"), "align left, gapbottom 0");
-   /* Card_Convocados.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
+    Dimension tamanhoCirculo = new Dimension(100, 100);
 
-    // 🔥 BOTÃO ocupando toda largura
-    Card_Convocados.add(btnConvocados, "span 2, growx, h 40!");*/
+    Card_Redondo_Provincial.setPreferredSize(tamanhoCirculo);
+    Card_Redondo_Provincial.setMinimumSize(tamanhoCirculo);
+    Card_Redondo_Provincial.setMaximumSize(tamanhoCirculo);
 
-    Card_Convocados.revalidate();
-    Card_Convocados.repaint();
+    Card_Redondo_Provincial.setOpaque(false);
 
+    // =========================
+    // SVG ICON
+    // =========================
+    FlatSVGIcon iconJogador = new FlatSVGIcon(
+        "icons_inicio/provincial.svg",
+        32,
+        32
+    );
 
-}
+    JLabel lblIcon = new JLabel(iconJogador);
+
+    Card_Redondo_Provincial.add(lblIcon, "align center center");
+
+    // =========================
+    // PAINEL TEXTO
+    // =========================
+    JPanel panelTexto = new JPanel();
+
+    panelTexto.setOpaque(false);
+
+    panelTexto.setLayout(new MigLayout(
+        "wrap 1, insets 0, gap 5",
+        "[left]"
+    ));
+
+    panelTexto.add(lblTotal_Convocados, "align left");
+    panelTexto.add(Título("Provincial"), "align left, wrap");
+    panelTexto.add(subTítulo("Convocados"), "align center, gaptop 2");
+    
+    Card_Provincial.add(panelTexto);
+
+    // =========================
+    // ADD COMPONENTES
+    // =========================
+    Card_Provincial.add(
+        Card_Redondo_Provincial,
+        "align left center"
+    );
+
+    Card_Provincial.add(
+        panelTexto,
+        "growx, align left center"
+    );
+
+    Card_Provincial.revalidate();
+    Card_Provincial.repaint();
+    }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         panelCentral = new javax.swing.JPanel();
-        panelCard_Principal = new JPanelRounder.PanelRound();
-        Card_Cadastro_Jogadores = new JPanelRounder.PanelRound();
-        lblFoto_Cadastro_Jogadores = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        btnCad_Jogadores = new javax.swing.JButton();
-        lblTotal_Cadastro = new javax.swing.JLabel();
-        Card_Equipe_Técnica = new JPanelRounder.PanelRound();
-        lblFoto_Equipe_Técnica = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        lblTotal_Equipe = new javax.swing.JLabel();
-        btnEquipe_Técnica = new javax.swing.JButton();
-        jLabel7 = new javax.swing.JLabel();
-        Card_Torneio = new JPanelRounder.PanelRound();
-        lblFoto_Torneio = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
-        btnTorneio = new javax.swing.JButton();
-        lblTotal_Torneio = new javax.swing.JLabel();
-        Card_Convocados = new JPanelRounder.PanelRound();
-        lblFoto_Convocados = new javax.swing.JLabel();
-        jLabel17 = new javax.swing.JLabel();
-        btnConvocados = new javax.swing.JButton();
-        lblTotal_Convocados = new javax.swing.JLabel();
         panelTags = new javax.swing.JPanel();
         btnEscolinha = new controle.ButtonBadges();
         btnSub_13 = new controle.ButtonBadges();
@@ -679,196 +757,29 @@ public class Janela_inicio extends javax.swing.JPanel {
         btnSub_20 = new controle.ButtonBadges();
         btnSub_17 = new controle.ButtonBadges();
         btnTodos = new controle.ButtonBadges();
+        Card_Equipe_Técnica = new JPanelRounder.PanelRound();
+        lblTotal_Equipe = new javax.swing.JLabel();
+        Card_Redondo_Staff = new JPanelRounder.PanelRound();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        Card_Provincial = new JPanelRounder.PanelRound();
+        lblTotal_Convocados = new javax.swing.JLabel();
+        Card_Redondo_Provincial = new JPanelRounder.PanelRound();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        Card_Torneio = new JPanelRounder.PanelRound();
+        lblTotal_Torneio = new javax.swing.JLabel();
+        Card_Redondo_Torneio = new JPanelRounder.PanelRound();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        Card_Cadastro_Jogadores = new JPanelRounder.PanelRound();
+        jLabel3 = new javax.swing.JLabel();
+        lblTotal_Cadastro = new javax.swing.JLabel();
+        Card_Redondo_Jogadores = new JPanelRounder.PanelRound();
+        jLabel1 = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(204, 204, 204));
         setLayout(new java.awt.BorderLayout());
-
-        panelCard_Principal.setPreferredSize(new java.awt.Dimension(238, 24));
-
-        lblFoto_Cadastro_Jogadores.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblFoto_Cadastro_Jogadores.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons_inicio/football-player.png"))); // NOI18N
-
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel2.setText("Cadastro");
-
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel3.setText("de Jogadores");
-
-        btnCad_Jogadores.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnCad_Jogadores.setText("Registre os  Jogadores");
-        btnCad_Jogadores.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCad_JogadoresActionPerformed(evt);
-            }
-        });
-
-        lblTotal_Cadastro.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-
-        javax.swing.GroupLayout Card_Cadastro_JogadoresLayout = new javax.swing.GroupLayout(Card_Cadastro_Jogadores);
-        Card_Cadastro_Jogadores.setLayout(Card_Cadastro_JogadoresLayout);
-        Card_Cadastro_JogadoresLayout.setHorizontalGroup(
-            Card_Cadastro_JogadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, Card_Cadastro_JogadoresLayout.createSequentialGroup()
-                .addGroup(Card_Cadastro_JogadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(btnCad_Jogadores, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(Card_Cadastro_JogadoresLayout.createSequentialGroup()
-                        .addComponent(lblFoto_Cadastro_Jogadores)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(Card_Cadastro_JogadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lblTotal_Cadastro, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap())
-        );
-        Card_Cadastro_JogadoresLayout.setVerticalGroup(
-            Card_Cadastro_JogadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(Card_Cadastro_JogadoresLayout.createSequentialGroup()
-                .addGroup(Card_Cadastro_JogadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblFoto_Cadastro_Jogadores, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(Card_Cadastro_JogadoresLayout.createSequentialGroup()
-                        .addComponent(jLabel2)
-                        .addGap(10, 10, 10)
-                        .addComponent(jLabel3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblTotal_Cadastro)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnCad_Jogadores, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        lblFoto_Equipe_Técnica.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblFoto_Equipe_Técnica.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons_inicio/whistle.png"))); // NOI18N
-
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel5.setText("Equipe");
-
-        lblTotal_Equipe.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblTotal_Equipe.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-
-        btnEquipe_Técnica.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnEquipe_Técnica.setText("Cadastro da Equipe Técnica");
-
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel7.setText("Técnica");
-
-        javax.swing.GroupLayout Card_Equipe_TécnicaLayout = new javax.swing.GroupLayout(Card_Equipe_Técnica);
-        Card_Equipe_Técnica.setLayout(Card_Equipe_TécnicaLayout);
-        Card_Equipe_TécnicaLayout.setHorizontalGroup(
-            Card_Equipe_TécnicaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, Card_Equipe_TécnicaLayout.createSequentialGroup()
-                .addComponent(btnEquipe_Técnica, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-            .addGroup(Card_Equipe_TécnicaLayout.createSequentialGroup()
-                .addComponent(lblFoto_Equipe_Técnica)
-                .addGap(18, 18, 18)
-                .addGroup(Card_Equipe_TécnicaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(Card_Equipe_TécnicaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lblTotal_Equipe, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, Card_Equipe_TécnicaLayout.createSequentialGroup()
-                        .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap())))
-        );
-        Card_Equipe_TécnicaLayout.setVerticalGroup(
-            Card_Equipe_TécnicaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(Card_Equipe_TécnicaLayout.createSequentialGroup()
-                .addGroup(Card_Equipe_TécnicaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblFoto_Equipe_Técnica, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(Card_Equipe_TécnicaLayout.createSequentialGroup()
-                        .addComponent(jLabel5)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jLabel7)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblTotal_Equipe)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnEquipe_Técnica, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        lblFoto_Torneio.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblFoto_Torneio.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons_inicio/trophy.png"))); // NOI18N
-
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel11.setText("Torneio");
-
-        btnTorneio.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnTorneio.setText("Registre os  Jogadores");
-
-        lblTotal_Torneio.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-
-        javax.swing.GroupLayout Card_TorneioLayout = new javax.swing.GroupLayout(Card_Torneio);
-        Card_Torneio.setLayout(Card_TorneioLayout);
-        Card_TorneioLayout.setHorizontalGroup(
-            Card_TorneioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, Card_TorneioLayout.createSequentialGroup()
-                .addGroup(Card_TorneioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(btnTorneio, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(Card_TorneioLayout.createSequentialGroup()
-                        .addComponent(lblFoto_Torneio)
-                        .addGap(18, 18, Short.MAX_VALUE)
-                        .addGroup(Card_TorneioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel11, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblTotal_Torneio, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap())
-        );
-        Card_TorneioLayout.setVerticalGroup(
-            Card_TorneioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(Card_TorneioLayout.createSequentialGroup()
-                .addGroup(Card_TorneioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblFoto_Torneio, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(Card_TorneioLayout.createSequentialGroup()
-                        .addComponent(jLabel11)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblTotal_Torneio)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnTorneio, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        lblFoto_Convocados.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblFoto_Convocados.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons_inicio/checklist.png"))); // NOI18N
-
-        jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel17.setText("Convocados");
-
-        btnConvocados.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnConvocados.setText("Ver Convocados");
-
-        lblTotal_Convocados.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-
-        javax.swing.GroupLayout Card_ConvocadosLayout = new javax.swing.GroupLayout(Card_Convocados);
-        Card_Convocados.setLayout(Card_ConvocadosLayout);
-        Card_ConvocadosLayout.setHorizontalGroup(
-            Card_ConvocadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(Card_ConvocadosLayout.createSequentialGroup()
-                .addGroup(Card_ConvocadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, Card_ConvocadosLayout.createSequentialGroup()
-                        .addComponent(lblFoto_Convocados)
-                        .addGap(18, 18, 18)
-                        .addGroup(Card_ConvocadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel17)
-                            .addComponent(lblTotal_Convocados))
-                        .addGap(0, 13, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, Card_ConvocadosLayout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnConvocados, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap())
-        );
-        Card_ConvocadosLayout.setVerticalGroup(
-            Card_ConvocadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(Card_ConvocadosLayout.createSequentialGroup()
-                .addGroup(Card_ConvocadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblFoto_Convocados, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(Card_ConvocadosLayout.createSequentialGroup()
-                        .addComponent(jLabel17)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblTotal_Convocados)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnConvocados, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
 
         panelTags.setOpaque(false);
 
@@ -979,61 +890,269 @@ public class Janela_inicio extends javax.swing.JPanel {
                         .addComponent(btnEscolinha, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
 
-        javax.swing.GroupLayout panelCard_PrincipalLayout = new javax.swing.GroupLayout(panelCard_Principal);
-        panelCard_Principal.setLayout(panelCard_PrincipalLayout);
-        panelCard_PrincipalLayout.setHorizontalGroup(
-            panelCard_PrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelCard_PrincipalLayout.createSequentialGroup()
-                .addGap(275, 275, 275)
-                .addComponent(Card_Torneio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(Card_Convocados, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(panelCard_PrincipalLayout.createSequentialGroup()
-                .addGroup(panelCard_PrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(panelCard_PrincipalLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(panelTags, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, panelCard_PrincipalLayout.createSequentialGroup()
-                        .addComponent(Card_Cadastro_Jogadores, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(Card_Equipe_Técnica, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(0, 0, Short.MAX_VALUE))
+        lblTotal_Equipe.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblTotal_Equipe.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons_inicio/user.png"))); // NOI18N
+
+        javax.swing.GroupLayout Card_Redondo_StaffLayout = new javax.swing.GroupLayout(Card_Redondo_Staff);
+        Card_Redondo_Staff.setLayout(Card_Redondo_StaffLayout);
+        Card_Redondo_StaffLayout.setHorizontalGroup(
+            Card_Redondo_StaffLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Card_Redondo_StaffLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        panelCard_PrincipalLayout.setVerticalGroup(
-            panelCard_PrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelCard_PrincipalLayout.createSequentialGroup()
-                .addGap(23, 23, 23)
-                .addComponent(panelTags, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 46, Short.MAX_VALUE)
-                .addGroup(panelCard_PrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(Card_Equipe_Técnica, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Card_Cadastro_Jogadores, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        Card_Redondo_StaffLayout.setVerticalGroup(
+            Card_Redondo_StaffLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Card_Redondo_StaffLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel4.setText("Jogadores");
+
+        javax.swing.GroupLayout Card_Equipe_TécnicaLayout = new javax.swing.GroupLayout(Card_Equipe_Técnica);
+        Card_Equipe_Técnica.setLayout(Card_Equipe_TécnicaLayout);
+        Card_Equipe_TécnicaLayout.setHorizontalGroup(
+            Card_Equipe_TécnicaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Card_Equipe_TécnicaLayout.createSequentialGroup()
+                .addGap(9, 9, 9)
+                .addComponent(Card_Redondo_Staff, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(Card_Equipe_TécnicaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(Card_Equipe_TécnicaLayout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(lblTotal_Equipe, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(Card_Equipe_TécnicaLayout.createSequentialGroup()
+                        .addGap(3, 3, 3)
+                        .addComponent(jLabel4)))
+                .addGap(6, 6, 6))
+        );
+        Card_Equipe_TécnicaLayout.setVerticalGroup(
+            Card_Equipe_TécnicaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Card_Equipe_TécnicaLayout.createSequentialGroup()
+                .addGroup(Card_Equipe_TécnicaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(Card_Equipe_TécnicaLayout.createSequentialGroup()
+                        .addGap(75, 75, 75)
+                        .addComponent(lblTotal_Equipe)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel4))
+                    .addGroup(Card_Equipe_TécnicaLayout.createSequentialGroup()
+                        .addGap(15, 15, 15)
+                        .addComponent(Card_Redondo_Staff, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        lblTotal_Convocados.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+
+        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons_inicio/user.png"))); // NOI18N
+
+        javax.swing.GroupLayout Card_Redondo_ProvincialLayout = new javax.swing.GroupLayout(Card_Redondo_Provincial);
+        Card_Redondo_Provincial.setLayout(Card_Redondo_ProvincialLayout);
+        Card_Redondo_ProvincialLayout.setHorizontalGroup(
+            Card_Redondo_ProvincialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Card_Redondo_ProvincialLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        Card_Redondo_ProvincialLayout.setVerticalGroup(
+            Card_Redondo_ProvincialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Card_Redondo_ProvincialLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel8.setText("Jogadores");
+
+        javax.swing.GroupLayout Card_ProvincialLayout = new javax.swing.GroupLayout(Card_Provincial);
+        Card_Provincial.setLayout(Card_ProvincialLayout);
+        Card_ProvincialLayout.setHorizontalGroup(
+            Card_ProvincialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, Card_ProvincialLayout.createSequentialGroup()
+                .addContainerGap(131, Short.MAX_VALUE)
+                .addComponent(lblTotal_Convocados, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(65, 65, 65))
+            .addGroup(Card_ProvincialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(Card_ProvincialLayout.createSequentialGroup()
+                    .addGap(25, 25, 25)
+                    .addComponent(Card_Redondo_Provincial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(3, 3, 3)
+                    .addComponent(jLabel8)
+                    .addContainerGap(25, Short.MAX_VALUE)))
+        );
+        Card_ProvincialLayout.setVerticalGroup(
+            Card_ProvincialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, Card_ProvincialLayout.createSequentialGroup()
+                .addContainerGap(84, Short.MAX_VALUE)
+                .addComponent(lblTotal_Convocados, javax.swing.GroupLayout.PREFERRED_SIZE, 9, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(79, 79, 79))
+            .addGroup(Card_ProvincialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(Card_ProvincialLayout.createSequentialGroup()
+                    .addGap(36, 36, 36)
+                    .addGroup(Card_ProvincialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(Card_ProvincialLayout.createSequentialGroup()
+                            .addGap(66, 66, 66)
+                            .addComponent(jLabel8))
+                        .addComponent(Card_Redondo_Provincial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addContainerGap(36, Short.MAX_VALUE)))
+        );
+
+        lblTotal_Torneio.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+
+        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons_inicio/user.png"))); // NOI18N
+
+        javax.swing.GroupLayout Card_Redondo_TorneioLayout = new javax.swing.GroupLayout(Card_Redondo_Torneio);
+        Card_Redondo_Torneio.setLayout(Card_Redondo_TorneioLayout);
+        Card_Redondo_TorneioLayout.setHorizontalGroup(
+            Card_Redondo_TorneioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Card_Redondo_TorneioLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        Card_Redondo_TorneioLayout.setVerticalGroup(
+            Card_Redondo_TorneioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Card_Redondo_TorneioLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel6.setText("Jogadores");
+
+        javax.swing.GroupLayout Card_TorneioLayout = new javax.swing.GroupLayout(Card_Torneio);
+        Card_Torneio.setLayout(Card_TorneioLayout);
+        Card_TorneioLayout.setHorizontalGroup(
+            Card_TorneioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, Card_TorneioLayout.createSequentialGroup()
+                .addContainerGap(116, Short.MAX_VALUE)
+                .addComponent(lblTotal_Torneio, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+            .addGroup(Card_TorneioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(Card_TorneioLayout.createSequentialGroup()
+                    .addGap(5, 5, 5)
+                    .addComponent(Card_Redondo_Torneio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(3, 3, 3)
+                    .addComponent(jLabel6)
+                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        );
+        Card_TorneioLayout.setVerticalGroup(
+            Card_TorneioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, Card_TorneioLayout.createSequentialGroup()
+                .addContainerGap(85, Short.MAX_VALUE)
+                .addComponent(lblTotal_Torneio, javax.swing.GroupLayout.PREFERRED_SIZE, 11, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(76, 76, 76))
+            .addGroup(Card_TorneioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(Card_TorneioLayout.createSequentialGroup()
+                    .addGap(36, 36, 36)
+                    .addGroup(Card_TorneioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(Card_TorneioLayout.createSequentialGroup()
+                            .addGap(66, 66, 66)
+                            .addComponent(jLabel6))
+                        .addComponent(Card_Redondo_Torneio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addContainerGap(36, Short.MAX_VALUE)))
+        );
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel3.setText("Jogadores");
+
+        lblTotal_Cadastro.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons_inicio/user.png"))); // NOI18N
+
+        javax.swing.GroupLayout Card_Redondo_JogadoresLayout = new javax.swing.GroupLayout(Card_Redondo_Jogadores);
+        Card_Redondo_Jogadores.setLayout(Card_Redondo_JogadoresLayout);
+        Card_Redondo_JogadoresLayout.setHorizontalGroup(
+            Card_Redondo_JogadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Card_Redondo_JogadoresLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        Card_Redondo_JogadoresLayout.setVerticalGroup(
+            Card_Redondo_JogadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Card_Redondo_JogadoresLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout Card_Cadastro_JogadoresLayout = new javax.swing.GroupLayout(Card_Cadastro_Jogadores);
+        Card_Cadastro_Jogadores.setLayout(Card_Cadastro_JogadoresLayout);
+        Card_Cadastro_JogadoresLayout.setHorizontalGroup(
+            Card_Cadastro_JogadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Card_Cadastro_JogadoresLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(Card_Redondo_Jogadores, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(panelCard_PrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(Card_Torneio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Card_Convocados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(23, 23, 23))
+                .addGroup(Card_Cadastro_JogadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblTotal_Cadastro, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(44, 44, 44))
+        );
+        Card_Cadastro_JogadoresLayout.setVerticalGroup(
+            Card_Cadastro_JogadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Card_Cadastro_JogadoresLayout.createSequentialGroup()
+                .addGroup(Card_Cadastro_JogadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(Card_Cadastro_JogadoresLayout.createSequentialGroup()
+                        .addGap(20, 20, 20)
+                        .addComponent(Card_Redondo_Jogadores, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(Card_Cadastro_JogadoresLayout.createSequentialGroup()
+                        .addGap(73, 73, 73)
+                        .addComponent(jLabel3)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(lblTotal_Cadastro, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(43, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout panelCentralLayout = new javax.swing.GroupLayout(panelCentral);
         panelCentral.setLayout(panelCentralLayout);
         panelCentralLayout.setHorizontalGroup(
             panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelCentralLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(Card_Cadastro_Jogadores, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(Card_Torneio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(Card_Equipe_Técnica, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(Card_Provincial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(128, 128, 128))
             .addGroup(panelCentralLayout.createSequentialGroup()
-                .addComponent(panelCard_Principal, javax.swing.GroupLayout.PREFERRED_SIZE, 800, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 5, Short.MAX_VALUE))
+                .addGap(68, 68, 68)
+                .addComponent(panelTags, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(15, Short.MAX_VALUE))
         );
         panelCentralLayout.setVerticalGroup(
             panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(panelCard_Principal, javax.swing.GroupLayout.PREFERRED_SIZE, 578, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(panelCentralLayout.createSequentialGroup()
+                .addGap(27, 27, 27)
+                .addComponent(panelTags, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(32, 32, 32)
+                .addGroup(panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(Card_Equipe_Técnica, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(Card_Cadastro_Jogadores, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Card_Torneio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Card_Provincial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(57, Short.MAX_VALUE))
         );
 
         add(panelCentral, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
-
-    private void btnCad_JogadoresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCad_JogadoresActionPerformed
-     
-    }//GEN-LAST:event_btnCad_JogadoresActionPerformed
 
     private void btnEscolinhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEscolinhaActionPerformed
         // TODO add your handling code here:
@@ -1073,12 +1192,13 @@ public class Janela_inicio extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private JPanelRounder.PanelRound Card_Cadastro_Jogadores;
-    private JPanelRounder.PanelRound Card_Convocados;
     private JPanelRounder.PanelRound Card_Equipe_Técnica;
+    private JPanelRounder.PanelRound Card_Provincial;
+    private JPanelRounder.PanelRound Card_Redondo_Jogadores;
+    private JPanelRounder.PanelRound Card_Redondo_Provincial;
+    private JPanelRounder.PanelRound Card_Redondo_Staff;
+    private JPanelRounder.PanelRound Card_Redondo_Torneio;
     private JPanelRounder.PanelRound Card_Torneio;
-    private javax.swing.JButton btnCad_Jogadores;
-    private javax.swing.JButton btnConvocados;
-    private javax.swing.JButton btnEquipe_Técnica;
     private controle.ButtonBadges btnEscolinha;
     private controle.ButtonBadges btnSeniores;
     private controle.ButtonBadges btnSub_13;
@@ -1086,22 +1206,18 @@ public class Janela_inicio extends javax.swing.JPanel {
     private controle.ButtonBadges btnSub_17;
     private controle.ButtonBadges btnSub_20;
     private controle.ButtonBadges btnTodos;
-    private javax.swing.JButton btnTorneio;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel lblFoto_Cadastro_Jogadores;
-    private javax.swing.JLabel lblFoto_Convocados;
-    private javax.swing.JLabel lblFoto_Equipe_Técnica;
-    private javax.swing.JLabel lblFoto_Torneio;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel lblTotal_Cadastro;
     private javax.swing.JLabel lblTotal_Convocados;
     private javax.swing.JLabel lblTotal_Equipe;
     private javax.swing.JLabel lblTotal_Torneio;
-    private JPanelRounder.PanelRound panelCard_Principal;
     private javax.swing.JPanel panelCentral;
     private javax.swing.JPanel panelTags;
     // End of variables declaration//GEN-END:variables

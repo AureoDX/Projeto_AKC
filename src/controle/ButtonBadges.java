@@ -1,29 +1,28 @@
 package controle;
 
-import java.awt.AlphaComposite;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.Point;
 import java.awt.RenderingHints;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.awt.geom.Rectangle2D;
-import java.awt.image.BufferedImage;
 import javax.swing.JButton;
 import javax.swing.border.EmptyBorder;
-import org.jdesktop.animation.timing.Animator;
-import org.jdesktop.animation.timing.TimingTarget;
-import org.jdesktop.animation.timing.TimingTargetAdapter;
+import javax.swing.plaf.basic.BasicButtonUI;
 
 public class ButtonBadges extends JButton {
 
-    private int cornerRadius = 20; // valor padrão
+    private int cornerRadius = 20;
+
+    private int badges;
+
+    private Color effectColor = new Color(173, 173, 173);
+
+    private Color shadowColor = new Color(0, 0, 0, 20);
 
     public ButtonBadges() {
-        this(20); // padrão
+        this(20);
     }
 
     public ButtonBadges(int cornerRadius) {
@@ -32,41 +31,33 @@ public class ButtonBadges extends JButton {
     }
 
     private void init() {
+
+        setUI(new BasicButtonUI());
+
         setContentAreaFilled(false);
-        setBorder(new EmptyBorder(5, 5, 5, 5));
+
+        setBorder(new EmptyBorder(6, 12, 6, 12));
+
         setBackground(Color.WHITE);
+
+        setForeground(new Color(40, 40, 40));
+
         setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-        addMouseListener(new MouseAdapter() {
-            @Override
-            public void mousePressed(MouseEvent me) {
-                targetSize = Math.max(getWidth(), getHeight()) * 2;
-                animatSize = 0;
-                pressedPoint = me.getPoint();
-                alpha = 0.5f;
-                if (animator.isRunning()) {
-                    animator.stop();
-                }
-                animator.start();
-            }
-        });
+        setOpaque(false);
 
-        TimingTarget target = new TimingTargetAdapter() {
-            @Override
-            public void timingEvent(float fraction) {
-                if (fraction > 0.5f) {
-                    alpha = 1 - fraction;
-                }
-                animatSize = fraction * targetSize;
-                repaint();
-            }
-        };
+        setFocusPainted(false);
 
-        animator = new Animator(400, target);
-        animator.setResolution(0);
+        setBorderPainted(false);
+
+        setFocusable(false);
+
+        setRolloverEnabled(false);
     }
 
-    // Getter e Setter do radius
+    // =========================
+    // GETTERS / SETTERS
+    // =========================
     public int getCornerRadius() {
         return cornerRadius;
     }
@@ -75,14 +66,6 @@ public class ButtonBadges extends JButton {
         this.cornerRadius = cornerRadius;
         repaint();
     }
-
-    private Animator animator;
-    private int targetSize;
-    private float animatSize;
-    private Point pressedPoint;
-    private float alpha;
-    private Color effectColor = new Color(173, 173, 173);
-    private int badges;
 
     public int getBadges() {
         return badges;
@@ -99,69 +82,124 @@ public class ButtonBadges extends JButton {
 
     public void setEffectColor(Color effectColor) {
         this.effectColor = effectColor;
+        repaint();
     }
 
+    // =========================
+    // PAINT COMPONENT
+    // =========================
     @Override
-    protected void paintComponent(Graphics grphcs) {
+    protected void paintComponent(Graphics g) {
+
+        Graphics2D g2 = (Graphics2D) g.create();
+
+        g2.setRenderingHint(
+                RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON
+        );
+
         int width = getWidth();
+
         int height = getHeight();
 
-        BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g2 = img.createGraphics();
+        // =========================
+        // SOMBRA LEVE FIXA
+        // =========================
+        g2.setColor(shadowColor);
 
-        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.fillRoundRect(
+                2,
+                3,
+                width - 4,
+                height - 4,
+                cornerRadius,
+                cornerRadius
+        );
 
-        // 👇 usa o radius configurável
+        // =========================
+        // FUNDO
+        // =========================
         g2.setColor(getBackground());
-        g2.fillRoundRect(0, 0, width, height, cornerRadius, cornerRadius);
 
-        if (pressedPoint != null) {
-            g2.setColor(effectColor);
-            g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_ATOP, alpha));
-            g2.fillOval(
-                (int) (pressedPoint.x - animatSize / 2),
-                (int) (pressedPoint.y - animatSize / 2),
-                (int) animatSize,
-                (int) animatSize
-            );
-        }
+        g2.fillRoundRect(
+                0,
+                0,
+                width - 4,
+                height - 4,
+                cornerRadius,
+                cornerRadius
+        );
+
+        // =========================
+        // TEXTO
+        // =========================
+        g2.setColor(getForeground());
+
+        g2.setFont(getFont());
+
+        FontMetrics fm = g2.getFontMetrics();
+
+        String text = getText();
+
+        int textWidth = fm.stringWidth(text);
+
+        int textHeight = fm.getAscent();
+
+        int x = (width - textWidth) / 2;
+
+        int y = (height + textHeight) / 2 - 2;
+
+        g2.drawString(text, x, y);
 
         g2.dispose();
-        grphcs.drawImage(img, 0, 0, null);
+    }
 
-        super.paintComponent(grphcs);
+    // =========================
+    // BADGE
+    // =========================
+    @Override
+    public void paint(Graphics g) {
+
+        super.paint(g);
+
+        if (badges <= 0) return;
+
+        Graphics2D g2 = (Graphics2D) g.create();
+
+        g2.setRenderingHint(
+                RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON
+        );
+
+        String value = badges > 9 ? "+9" : String.valueOf(badges);
+
+        FontMetrics fm = g2.getFontMetrics();
+
+        Rectangle2D r2 = fm.getStringBounds(value, g2);
+
+        int fw = (int) r2.getWidth();
+
+        int size = Math.max(fw, fm.getHeight()) + 6;
+
+        int x = getWidth() - size - 4;
+
+        // Badge fundo
+        g2.setColor(effectColor);
+
+        g2.fillOval(x, 2, size, size);
+
+        // Badge texto
+        g2.setColor(Color.WHITE);
+
+        int tx = x + (size - fw) / 2;
+
+        g2.drawString(value, tx, fm.getAscent() + 4);
+
+        g2.dispose();
     }
 
     @Override
-    public void paint(Graphics grphcs) {
-        super.paint(grphcs);
-
-        if (badges > 0) {
-            String value = badges > 9 ? "+9" : badges + "";
-            int width = getWidth();
-
-            Graphics2D g2 = (Graphics2D) grphcs;
-            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-            FontMetrics ft = g2.getFontMetrics();
-            Rectangle2D r2 = ft.getStringBounds(value, g2);
-
-            int fw = (int) r2.getWidth();
-            int fh = (int) r2.getHeight();
-
-            int size = Math.max(fw, fh) + 4;
-
-            g2.setColor(getForeground());
-            g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_ATOP, 0.8f));
-            g2.fillOval(width - size, 0, size, size);
-
-            int x = (size - fw) / 2;
-
-            g2.setColor(Color.WHITE);
-            g2.setComposite(AlphaComposite.SrcOver);
-            g2.drawString(value, width - size + x, ft.getAscent() + 1);
-
-            g2.dispose();
-        }
+    protected void paintBorder(Graphics g) {
+        // sem borda
     }
 }

@@ -69,7 +69,7 @@ public class MenuAKC extends javax.swing.JPanel {
         
         // Painel principal do menu
        // setOpaque(true); // fundo transparente
-        layout = new MigLayout("wrap, fillx, insets 8", "[fill]", "[]0[]");
+        layout = new MigLayout("wrap, fillx, insets 3", "[fill]", "[]0[]");
         panel.setLayout(layout);
         Color corMenu = new Color(45, 59, 90); // 🔥 fundo profissional
         
@@ -160,11 +160,17 @@ public class MenuAKC extends javax.swing.JPanel {
     });
     
     
-        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/icons_menu/Home.png")),"Início"));
+        addMenu(new ModelMenu(new FlatSVGIcon(getClass().getResource("/icons_menu/home_s.svg")),"Início"));
+        addMenu(new ModelMenu(new FlatSVGIcon(getClass().getResource("/icons_menu/cadastro_s.svg")),"Cadastro","Jogadores","Equipa Técnica"));
+        addMenu(new ModelMenu(new FlatSVGIcon(getClass().getResource("/icons_menu/procurar_s.svg")),"Pesquisa", "Jogadores", "Equipa Técnica"));
+        addMenu(new ModelMenu(new FlatSVGIcon(getClass().getResource("/icons_menu/provincial_s.svg")),"Provincial","Cadastro","Convocados"));
+        addMenu(new ModelMenu(new FlatSVGIcon(getClass().getResource("/icons_menu/torneio_s.svg")),"Torneio","Cadastro","Convocados"));
+        
+        /*addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/icons_menu/Home.png")),"Início"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/icons_menu/Cadastro(1).png")), "Cadastro","Jogadores","Equipa Técnica"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/icons_menu/Procurar.png")), "Pesquisa", "Jogadores", "Equipa Técnica"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/icons_menu/Provincial.png")),"Provincial","Cadastro","Convocados"));
-        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/icons_menu/Troféu.png")),"Torneio"));
+        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/icons_menu/Troféu.png")),"Torneio"));*/
         //addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/icon/Torneio.png")),"Jornadas"));
 
     }

@@ -175,7 +175,7 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="14" style="1"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="EPOCA"/>
+                        <Property name="text" type="java.lang.String" value="&#xc9;POCA"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JLabel" name="lblEpoca">

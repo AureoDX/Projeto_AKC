@@ -297,8 +297,23 @@ private void positionTopBar() {
                 break;
 
                 case 5: // TORNEIO
-                    //main.showForm(new Janela_Torneio());
-                    break;
+                    switch (subMenuIndex) {
+                      
+                        case 0:
+                
+                    main.showForm(new Janela_Torneio());
+                
+                            break;
+                            
+                        case 1:
+                
+                try {
+                    main.showForm(new Janela_Convocado_Torneio());
+                } catch (SQLException ex) {
+                    System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                
+                }
+                break;}
 
                 /*case 6:  {
                     // JORNADAS

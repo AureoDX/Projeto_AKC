@@ -5,7 +5,6 @@ import Notification.Notification;
 import UTIL.FotoPerfil;
 import UTIL.ManipularImagem;
 import borda_arredondada.RoundedBorder;
-import controle.BaseTela;
 import controle.LimiteTexto;
 import controle.ScrollBarCustom;
 import controleDao.Cad_Jogadores_Dao;
@@ -171,27 +170,27 @@ public class Teste_Cadastro_Jogadores extends javax.swing.JPanel {
         new RoundedBorder(30, new Color(37, 99, 235), 1.5f)
         );
         // BOTÃO CONFIRMAR
-        btnConfirmar.setColor2(new Color(37, 99, 235));
-        btnConfirmar.setColor1(new Color(37, 99, 235));
+        btnConfirmar.setColor2(new Color(44, 98, 225));
+        btnConfirmar.setColor1(new Color(44, 98, 225));
         btnConfirmar.setForeground(new Color(255, 255, 255));
         btnConfirmar.setRadius(30);
    
         // BOTÃO SELECIONAR FOTO
-        btnSelecionarImagem.setColor2(new Color(37, 99, 235));
-        btnSelecionarImagem.setColor1(new Color(37, 99, 235));
+        btnSelecionarImagem.setColor2(new Color(44, 98, 225));
+        btnSelecionarImagem.setColor1(new Color(44, 98, 225));
         btnSelecionarImagem.setForeground(new Color(255, 255, 255));
         btnSelecionarImagem.setRadius(30);
         
         // BOTÃO BILHETE
-        btnAnexarPDFBilhete.setBackground(new Color(37, 99, 235));
+        btnAnexarPDFBilhete.setBackground(new Color(44, 98, 225));
         btnAnexarPDFBilhete.setForeground(new Color(255, 255, 255));
         
         // BOTÃO LICENÇA
-        btnAnexarPDFLicença.setBackground(new Color(37, 99, 235));
+        btnAnexarPDFLicença.setBackground(new Color(44, 98, 225));
         btnAnexarPDFLicença.setForeground(new Color(255, 255, 255));
         
         // BOTÃO CONTRATO
-        btnAnexarPDFContrato.setBackground(new Color(37, 99, 235));
+        btnAnexarPDFContrato.setBackground(new Color(44, 98, 225));
         btnAnexarPDFContrato.setForeground(new Color(255, 255, 255));
         
         txtNomeCompleto.setDocument(new LimiteTexto(25)); 
@@ -223,7 +222,7 @@ public class Teste_Cadastro_Jogadores extends javax.swing.JPanel {
      
    private JLabel Título(String texto) {
     JLabel label = new JLabel(texto);
-    label.setForeground(new Color(31, 41, 55)); // cor padrão
+    label.setForeground(new Color(75, 85, 99)); // cor padrão
     label.setFont(new Font("Poppins", Font.BOLD, 15));
     return label;
 }

@@ -85,6 +85,7 @@ import javax.swing.JTextField;
 import javax.swing.JViewport;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
+import javax.swing.SwingWorker;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.JTableHeader;
 
@@ -101,7 +102,9 @@ public class Janela_Pesquisa_Jogadores extends javax.swing.JPanel {
     
     public Janela_Pesquisa_Jogadores() throws SQLException {
         initComponents();
-        setOpaque(false);   
+        setOpaque(false);
+        
+       
         // PANEL CENTRAL (CONTÊINER PRINCIPAL)
         // ================= ROOT WRAPPER =================
         addComponentListener(new ComponentAdapter() {
@@ -171,6 +174,23 @@ public class Janela_Pesquisa_Jogadores extends javax.swing.JPanel {
         panelDesign.add(panelProcurar, "center, w min(100%,700px)");
         panelDesign.add(panelTags, "center, w min(100%,700px)");
         
+        // PANEL TAGS
+        panelTags.setLayout(new MigLayout(
+        "insets 0, align center, gap 10", // 🔥 centraliza tudo
+        "[][][][][][]",  // botões com espaçamento
+        "[]"
+        ));
+       
+        panelTags.add(btnTodos, "h 50!");   
+        panelTags.add(btnEscolinha, "h 50!");
+        panelTags.add(btnSub_13, "h 50!");
+        panelTags.add(btnSub_15, "h 50!");
+        panelTags.add(btnSub_17, "h 50!");
+        panelTags.add(btnSub_20, "h 50!");
+        panelTags.add(btnSeniores, "h 50!");
+          
+        panelTags.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
+        
         JPanel panelConteudo = new JPanel(new MigLayout(
         "wrap 2, gap 15 15, insets 0",
         "[255!][grow]",
@@ -216,20 +236,20 @@ public class Janela_Pesquisa_Jogadores extends javax.swing.JPanel {
         lblFoto.setPreferredSize(new Dimension(180, 180));
         
         // BOTÃO SELECIONAR FOTO
-        btnAtualizar.setColor2(new Color(37, 99, 235));
-        btnAtualizar.setColor1(new Color(37, 99, 235));
+        btnAtualizar.setColor2(new Color(44, 98, 225));
+        btnAtualizar.setColor1(new Color(44, 98, 225));
         btnAtualizar.setForeground(new Color(255, 255, 255));
         btnAtualizar.setRadius(30);
         
         
         // BOTÃO VER ARQUIVO PDF
-        btnVerArquivo.setBackground(new Color(37, 99, 235));
+        btnVerArquivo.setBackground(new Color(44, 98, 225));
         btnVerArquivo.setForeground(new Color(255, 255, 255));
               
         btnVerArquivo.setCursor(new Cursor(Cursor.HAND_CURSOR));
        
         // BOTÃO VER ARQUIVO PDF CONTRATO
-        btnVerArquivoContrato.setBackground(new Color(37, 99, 235));
+        btnVerArquivoContrato.setBackground(new Color(44, 98, 225));
         btnVerArquivoContrato.setForeground(new Color(255, 255, 255));
         
         btnVerArquivoContrato.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -387,33 +407,6 @@ public class Janela_Pesquisa_Jogadores extends javax.swing.JPanel {
     // =========================
     panelFotodoJogador.revalidate();
     panelFotodoJogador.repaint();
-    
-    // PANEL TAGS
-    // =========================
-    panelTags.removeAll();
-    panelTags.setLayout(new MigLayout("align center, insets 10"));
-
-    btnTodos.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnTodos);
-    btnEscolinha.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnEscolinha);
-    btnSub_13.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSub_13);
-    btnSub_15.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSub_15);
-    btnSub_17.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSub_17);
-    btnSub_20.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSub_20);
-    btnSeniores.setPreferredSize(new Dimension(0, 40));
-    panelTags.add(btnSeniores);
-
-
-    // =========================
-    // REFRESH
-    // =========================
-    panelTags.revalidate();
-    panelTags.repaint();
     
     }
     
@@ -684,7 +677,8 @@ private void configurarTabelaComCheckbox() throws SQLException {
 
                     modelo.removeRow(row);
 
-                    JOptionPane.showMessageDialog(null, "Eliminado com sucesso!");
+                    //JOptionPane.showMessageDialog(null, "Eliminado com sucesso!");
+                    limparCamposDadosPessoais();
                 }
             }
         }
@@ -801,28 +795,28 @@ private void configurarTabelaComCheckbox() throws SQLException {
       
     private void selecionarBotao(JButton botaoSelecionado) {
         
-    btnTodos.setForeground(new Color(255, 255, 255));
-    btnTodos.setBackground(Color.LIGHT_GRAY);
+    btnTodos.setForeground(new Color(75, 85, 99));
+    btnTodos.setBackground(Color.WHITE);
     
-    btnEscolinha.setForeground(new Color(255, 255, 255));
-    btnEscolinha.setBackground(Color.LIGHT_GRAY);
+    btnEscolinha.setForeground(new Color(75, 85, 99));
+    btnEscolinha.setBackground(Color.WHITE);
     
-    btnSub_13.setForeground(new Color(255, 255, 255));
-    btnSub_13.setBackground(Color.LIGHT_GRAY);
+    btnSub_13.setForeground(new Color(75, 85, 99));
+    btnSub_13.setBackground(Color.WHITE);
     
-    btnSub_15.setForeground(new Color(255, 255, 255));
-    btnSub_15.setBackground(Color.LIGHT_GRAY);
+    btnSub_15.setForeground(new Color(75, 85, 99));
+    btnSub_15.setBackground(Color.WHITE);
     
-    btnSub_17.setForeground(new Color(255, 255, 255));
-    btnSub_17.setBackground(Color.LIGHT_GRAY);
+    btnSub_17.setForeground(new Color(75, 85, 99));
+    btnSub_17.setBackground(Color.WHITE);
     
-    btnSub_20.setForeground(new Color(255, 255, 255));
-    btnSub_20.setBackground(Color.LIGHT_GRAY);
+    btnSub_20.setForeground(new Color(75, 85, 99));
+    btnSub_20.setBackground(Color.WHITE);
     
-    btnSeniores.setForeground(new Color(255, 255, 255));
-    btnSeniores.setBackground(Color.LIGHT_GRAY);
+    btnSeniores.setForeground(new Color(75, 85, 99));
+    btnSeniores.setBackground(Color.WHITE);
 
-    botaoSelecionado.setBackground(new Color(45, 59, 90)); // azul ativo
+    botaoSelecionado.setBackground(new Color(44, 98, 225)); // azul ativo
     }
     
     private void mostrarTodos() throws SQLException {
@@ -1072,7 +1066,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         lblCadastro_Equipa_Técnica.setText("Procurar Jogadores");
 
         jLabel1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel1.setText("EPOCA");
+        jLabel1.setText("ÉPOCA");
 
         lblEpoca.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
 
@@ -1436,7 +1430,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         panelTagsLayout.setHorizontalGroup(
             panelTagsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelTagsLayout.createSequentialGroup()
-                .addContainerGap(94, Short.MAX_VALUE)
+                .addContainerGap(125, Short.MAX_VALUE)
                 .addComponent(btnTodos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnEscolinha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1450,12 +1444,12 @@ private void configurarTabelaComCheckbox() throws SQLException {
                 .addComponent(btnSub_20, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(btnSeniores, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(25, 25, 25))
+                .addGap(18, 18, 18))
         );
         panelTagsLayout.setVerticalGroup(
             panelTagsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelTagsLayout.createSequentialGroup()
-                .addGap(0, 22, Short.MAX_VALUE)
+            .addGroup(panelTagsLayout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(panelTagsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelTagsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addComponent(btnSub_17, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -1466,7 +1460,8 @@ private void configurarTabelaComCheckbox() throws SQLException {
                             .addComponent(btnEscolinha, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnTodos, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(btnSub_13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnSub_15, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addComponent(btnSub_15, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout panelDesignLayout = new javax.swing.GroupLayout(panelDesign);
@@ -1499,7 +1494,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         panelDesignLayout.setVerticalGroup(
             panelDesignLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelDesignLayout.createSequentialGroup()
-                .addContainerGap(135, Short.MAX_VALUE)
+                .addContainerGap(143, Short.MAX_VALUE)
                 .addComponent(panelTags, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(33, 33, 33)
                 .addGroup(panelDesignLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -1947,36 +1942,6 @@ private void configurarTabelaComCheckbox() throws SQLException {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnAtualizarMouseClicked
 
-    private void btnEscolinhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEscolinhaActionPerformed
-        // TODO add your handling code here:  
-    }//GEN-LAST:event_btnEscolinhaActionPerformed
-
-    private void btnSub_17ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSub_17ActionPerformed
-        // TODO add your handling code here:    
-    }//GEN-LAST:event_btnSub_17ActionPerformed
-
-    private void btnSub_13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSub_13ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnSub_13ActionPerformed
-
-    private void btnSub_15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSub_15ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnSub_15ActionPerformed
-
-    private void btnSub_20ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSub_20ActionPerformed
-        // TODO add your handling code here:
-
-    }//GEN-LAST:event_btnSub_20ActionPerformed
-
-    private void btnSenioresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSenioresActionPerformed
-        // TODO add your handling code here:
-       
-    }//GEN-LAST:event_btnSenioresActionPerformed
-
-    private void btnTodosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTodosActionPerformed
- 
-    }//GEN-LAST:event_btnTodosActionPerformed
-
     private void btnVerArquivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerArquivoActionPerformed
         // TODO add your handling code here:
         abrirPDF();
@@ -2029,6 +1994,35 @@ private void configurarTabelaComCheckbox() throws SQLException {
     private void txtProcurarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtProcurarActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtProcurarActionPerformed
+
+    private void btnSenioresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSenioresActionPerformed
+        // TODO add your handling code here:
+
+    }//GEN-LAST:event_btnSenioresActionPerformed
+
+    private void btnSub_20ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSub_20ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSub_20ActionPerformed
+
+    private void btnSub_17ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSub_17ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSub_17ActionPerformed
+
+    private void btnSub_15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSub_15ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSub_15ActionPerformed
+
+    private void btnSub_13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSub_13ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSub_13ActionPerformed
+
+    private void btnEscolinhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEscolinhaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnEscolinhaActionPerformed
+
+    private void btnTodosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTodosActionPerformed
+
+    }//GEN-LAST:event_btnTodosActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

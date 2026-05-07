@@ -51,7 +51,7 @@ public class AppStarter {
             splash.setVisible(true);
 
             // ⏱ tempo da splash (3 segundos)
-            Timer timer = new Timer(80000, e -> {
+            Timer timer = new Timer(5000, e -> {
 
                 splash.dispose(); // fecha splash
 

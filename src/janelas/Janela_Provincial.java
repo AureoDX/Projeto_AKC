@@ -147,7 +147,7 @@ public class Janela_Provincial extends javax.swing.JPanel {
             "[]"
         ));
 
-    panelTopo.add(lblCadastroProvincial, "align left");
+    panelTopo.add(TítuloTopo("Provincial-Dados Estatísticos"), "align left");
 
     panelTopo.add(new JLabel(), "growx, pushx"); // ESPAÇO FLEXÍVEL
 
@@ -169,7 +169,7 @@ public class Janela_Provincial extends javax.swing.JPanel {
         panelConteudo.add(panelTopo, "span 2, growx, wrap");
 
         // FOTO (coluna 0)
-        panelConteudo.add(panelFoto, "w 215!, growy");
+        panelConteudo.add(panelFoto, "w 215!, top");
 
         // BODY (coluna 1)
         panelConteudo.add(panelBody, "growx");
@@ -210,16 +210,16 @@ public class Janela_Provincial extends javax.swing.JPanel {
         btnCancelar.setForeground(new Color(37, 99, 235));
         btnCancelar.setRadius(30);
         btnCancelar.setBorder(
-        new RoundedBorder(30, new Color(37, 99, 235), 1.5f)
+        new RoundedBorder(30, new Color(44, 98, 225), 1.5f)
         );
         // BOTÃO CONFIRMAR
-        btnConfirmar.setColor2(new Color(37, 99, 235));
-        btnConfirmar.setColor1(new Color(37, 99, 235));
+        btnConfirmar.setColor2(new Color(44, 98, 225));
+        btnConfirmar.setColor1(new Color(44, 98, 225));
         btnConfirmar.setForeground(new Color(255, 255, 255));
         btnConfirmar.setRadius(20);
         
         // BOTÃO VER ARQUIVO PDF
-        btnVerArquivo.setBackground(new Color(37, 99, 235));
+        btnVerArquivo.setBackground(new Color(44, 98, 225));
         btnVerArquivo.setForeground(new Color(255, 255, 255));
         btnVerArquivo.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
@@ -240,11 +240,18 @@ public class Janela_Provincial extends javax.swing.JPanel {
         
         somenteNumeros();
                    
-        }   
+        }
+    
+    private JLabel TítuloTopo(String texto) {
+    JLabel label = new JLabel(texto);
+    label.setForeground(new Color(75, 85, 99)); // cor padrão
+    label.setFont(new Font("Poppins", Font.BOLD, 18));
+    return label;
+    }
     
      private JLabel Título(String texto) {
     JLabel label = new JLabel(texto);
-    label.setForeground(new Color(31, 41, 55)); // cor padrão
+    label.setForeground(new Color(75, 85, 99)); // cor padrão
     label.setFont(new Font("Poppins", Font.BOLD, 15));
     return label;
 }
@@ -301,20 +308,6 @@ public class Janela_Provincial extends javax.swing.JPanel {
     s.setForeground(new Color(220, 220, 220));
     return s;
 }
-     private JPanel criarCampo(String label, JComponent comp) {
-
-    JPanel p = new JPanel(new MigLayout(
-        "wrap 1, insets 0, gap 5, fillx",
-        "[grow, fill]"
-    ));
-
-    p.setOpaque(false);
-
-    p.add(subTítulo(label), "growx");
-    p.add(comp, "growx, h 38!");
-
-    return p;
-    }
 
 private void criarPainelForm() {
 
@@ -516,10 +509,9 @@ private void criarPainelForm() {
     panelRound2.setLayout(new MigLayout("wrap 1", "[grow]"));
     panelRound2.setPreferredSize(new Dimension(180, 180));
 
-    panelRound2.add(lblFoto, "h 180!, growx");
-
     panelFoto.add(panelRound2, "center");
-
+    panelRound2.add(lblFoto, "w 145!, h 180!");
+    
     panelFoto.add(new JLabel("Nome do Jogador"), "align center");
     txtNomeCompleto.setPreferredSize(new Dimension(180, 38));
     panelFoto.add(txtNomeCompleto, "growx, h 38!");
@@ -561,7 +553,6 @@ private void criarPainelForm() {
     comboConvocado.setSelectedIndex(0);
     comboJornada.setSelectedIndex(0);
     txtNomeCompleto.setText("");
-    txtNomeCompleto.setForeground(Color.GRAY);
     lblEscalão.setText("");
     lblID.setText("");
     comboPé.setSelectedIndex(0);
@@ -580,7 +571,7 @@ private void criarPainelForm() {
     spinnerLivres_Errados.setValue(0);
     spinnerCruz_Certos.setValue(0);
     spinnerCruz_Errados.setValue(0);
-    comboOpt.setSelectedItem(0);
+    comboOpt.setSelectedIndex(0);
     spinnerRemates_Certos.setValue(0);
     spinnerRemates_Errados.setValue(0);
     spinnerCantos_Certos.setValue(0);
@@ -1186,7 +1177,7 @@ private void criarPainelForm() {
 
         comboOpt.setBackground(new java.awt.Color(242, 242, 242));
         comboOpt.setForeground(new java.awt.Color(204, 204, 204));
-        comboOpt.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Oportunidade", "1º Parte", "2º Parte" }));
+        comboOpt.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0", "1º P", "2º P" }));
 
         javax.swing.GroupLayout panelProdução_OfensivaLayout = new javax.swing.GroupLayout(panelProdução_Ofensiva);
         panelProdução_Ofensiva.setLayout(panelProdução_OfensivaLayout);
@@ -1352,11 +1343,11 @@ private void criarPainelForm() {
 
         comboPosição.setBackground(new java.awt.Color(242, 242, 242));
         comboPosição.setForeground(new java.awt.Color(204, 204, 204));
-        comboPosição.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Posição", "Goleiro", "Defesa Central", "Lateral Direito", "Lateral Esquerdo", "Médio Centro", "Médio Ofensivo", "Extremo Direito", "Extremo Esquerdo", "Ponta de Lança" }));
+        comboPosição.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Posição", "Goleiro", "Defesa Central", "Lateral Direito", "Lateral Esquerdo", "Trinco", "Médio Ofensivo", "Extremo Direito", "Extremo Esquerdo", "Ponta de Lança" }));
 
         comboPé.setBackground(new java.awt.Color(242, 242, 242));
         comboPé.setForeground(new java.awt.Color(204, 204, 204));
-        comboPé.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Pé Dominante", "Esquerdo", "Direito", "Ambos" }));
+        comboPé.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Pé Dominante", "E", "D" }));
 
         jLabel56.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel56.setForeground(new java.awt.Color(153, 153, 153));
@@ -1859,7 +1850,7 @@ private void criarPainelForm() {
                 g2.drawImage(img, 0, 0, null);
                 ByteArrayOutputStream buffer1 = new ByteArrayOutputStream();
                 try {
-                    ImageIO.write(bi, "png", buffer1);
+                    ImageIO.write(bi, "jpg", buffer1);
                 } catch (IOException ex) {
                     System.getLogger(Janela_Provincial.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                 }

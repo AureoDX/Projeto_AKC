@@ -7,7 +7,6 @@ import UTIL.ManipularImagem;
 import borda_arredondada.RoundedBorder;
 import com.raven.chart.Chart;
 import combo_suggestion.ComboBoxSuggestion;
-import controle.BaseTela;
 import controle.LimiteTexto;
 import controle.ScrollBarCustom;
 import controleDao.Cad_equipa_tecnica_Dao;
@@ -179,24 +178,24 @@ public class Teste_Cadastro_Equipa_Tecnica extends javax.swing.JPanel{
         new RoundedBorder(30, new Color(37, 99, 235), 1.5f)
         );
         // BOTÃO CONFIRMAR
-        btnConfirmar.setColor2(new Color(37, 99, 235));
-        btnConfirmar.setColor1(new Color(37, 99, 235));
+        btnConfirmar.setColor2(new Color(44, 98, 225));
+        btnConfirmar.setColor1(new Color(44, 98, 225));
         btnConfirmar.setForeground(new Color(255, 255, 255));
         btnConfirmar.setRadius(30);
    
         // BOTÃO SELECIONAR FOTO
-        btnSelecionarImagem.setColor2(new Color(37, 99, 235));
-        btnSelecionarImagem.setColor1(new Color(37, 99, 235));
+        btnSelecionarImagem.setColor2(new Color(44, 98, 225));
+        btnSelecionarImagem.setColor1(new Color(44, 98, 225));
         btnSelecionarImagem.setForeground(new Color(255, 255, 255));
         btnSelecionarImagem.setRadius(30);
         // BOTÃO ANEXAR BILHETE
-        btnAnexarPDF.setBackground(new Color(37, 99, 235));
+        btnAnexarPDF.setBackground(new Color(44, 98, 225));
         btnAnexarPDF.setForeground(new Color(255, 255, 255));
         
         btnAnexarPDF.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
         // BOTÃO ANEXAR CONTRATO
-        btnAnexarPDF.setBackground(new Color(37, 99, 235));
+        btnAnexarPDF.setBackground(new Color(44, 98, 225));
         btnAnexarPDF.setForeground(new Color(255, 255, 255));
         
         btnAnexarPDF.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -226,7 +225,7 @@ public class Teste_Cadastro_Equipa_Tecnica extends javax.swing.JPanel{
     
     private JLabel Título(String texto) {
     JLabel label = new JLabel(texto);
-    label.setForeground(new Color(31, 41, 55)); // cor padrão
+    label.setForeground(new Color(75, 85, 99)); // cor padrão
     label.setFont(new Font("Poppins", Font.BOLD, 15));
     return label;
 }

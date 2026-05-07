@@ -16,6 +16,7 @@ public class ConnectionFactory {
     public static final Object DB_LOCK = new Object();
 
     private static volatile boolean dbCopiado = false;
+    private static volatile boolean pragmasAplicados = false;
 
     // =========================
     // 🔥 PATH DA BASE
@@ -83,25 +84,32 @@ public class ConnectionFactory {
     copiarDBSeNaoExistir();
 
     try {
-        // 🔥 força carregamento do driver
         Class.forName("org.sqlite.JDBC");
 
         Connection conn = DriverManager.getConnection(
                 "jdbc:sqlite:" + getDbPath()
         );
 
-        try (Statement stmt = conn.createStatement()) {
-            stmt.execute("PRAGMA journal_mode = WAL;");
-            stmt.execute("PRAGMA synchronous = NORMAL;");
-            stmt.execute("PRAGMA busy_timeout = 8000;");
+        // 🔥 PRAGMAs aplicados apenas UMA vez
+        synchronized (ConnectionFactory.class) {
+            if (!pragmasAplicados) {
+
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("PRAGMA journal_mode = WAL;");
+                    stmt.execute("PRAGMA synchronous = NORMAL;");
+                    stmt.execute("PRAGMA busy_timeout = 8000;");
+                }
+
+                pragmasAplicados = true;
+            }
         }
 
         return conn;
 
     } catch (ClassNotFoundException e) {
-        throw new RuntimeException("❌ Driver SQLite não encontrado no projeto!", e);
+        throw new RuntimeException("Driver SQLite não encontrado!", e);
     } catch (SQLException e) {
-        throw new RuntimeException("❌ Erro na conexão SQLite: " + e.getMessage(), e);
+        throw new RuntimeException("Erro na conexão SQLite: " + e.getMessage(), e);
     }
     }
 
