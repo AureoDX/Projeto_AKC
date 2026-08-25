@@ -111,7 +111,7 @@
                 <Component class="combo_suggestion.ComboBoxSuggestion" name="comboJornada">
                   <Properties>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                      <StringArray count="21">
+                      <StringArray count="51">
                         <StringItem index="0" value="Jornada"/>
                         <StringItem index="1" value="1&#xba; Jornada"/>
                         <StringItem index="2" value="2&#xba; Jornada"/>
@@ -133,6 +133,36 @@
                         <StringItem index="18" value="18&#xba; Jornada"/>
                         <StringItem index="19" value="19&#xba; Jornada"/>
                         <StringItem index="20" value="20&#xba; Jornada"/>
+                        <StringItem index="21" value="21&#xba; Jornada"/>
+                        <StringItem index="22" value="22&#xba; Jornada"/>
+                        <StringItem index="23" value="23&#xba; Jornada"/>
+                        <StringItem index="24" value="24&#xba; Jornada"/>
+                        <StringItem index="25" value="25&#xba; Jornada"/>
+                        <StringItem index="26" value="26&#xba; Jornada"/>
+                        <StringItem index="27" value="27&#xba; Jornada"/>
+                        <StringItem index="28" value="28&#xba; Jornada"/>
+                        <StringItem index="29" value="29&#xba; Jornada"/>
+                        <StringItem index="30" value="30&#xba; Jornada"/>
+                        <StringItem index="31" value="31&#xba; Jornada"/>
+                        <StringItem index="32" value="32&#xba; Jornada"/>
+                        <StringItem index="33" value="33&#xba; Jornada"/>
+                        <StringItem index="34" value="34&#xba; Jornada"/>
+                        <StringItem index="35" value="35&#xba; Jornada"/>
+                        <StringItem index="36" value="36&#xba; Jornada"/>
+                        <StringItem index="37" value="37&#xba; Jornada"/>
+                        <StringItem index="38" value="38&#xba; Jornada"/>
+                        <StringItem index="39" value="39&#xba; Jornada"/>
+                        <StringItem index="40" value="40&#xba; Jornada"/>
+                        <StringItem index="41" value="41&#xba; Jornada"/>
+                        <StringItem index="42" value="42&#xba; Jornada"/>
+                        <StringItem index="43" value="43&#xba; Jornada"/>
+                        <StringItem index="44" value="44&#xba; Jornada"/>
+                        <StringItem index="45" value="45&#xba; Jornada"/>
+                        <StringItem index="46" value="46&#xba; Jornada"/>
+                        <StringItem index="47" value="47&#xba; Jornada"/>
+                        <StringItem index="48" value="48&#xba; Jornada"/>
+                        <StringItem index="49" value="49&#xba; Jornada"/>
+                        <StringItem index="50" value="50&#xba; Jornada"/>
                       </StringArray>
                     </Property>
                   </Properties>
@@ -1287,10 +1317,11 @@
                           <Color blue="cc" green="cc" red="cc" type="rgb"/>
                         </Property>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                          <StringArray count="3">
+                          <StringArray count="4">
                             <StringItem index="0" value="0"/>
                             <StringItem index="1" value="1&#xba; P"/>
                             <StringItem index="2" value="2&#xba; P"/>
+                            <StringItem index="3" value="2"/>
                           </StringArray>
                         </Property>
                       </Properties>

@@ -1,6 +1,7 @@
 
 package controle;
 
+import com.formdev.flatlaf.extras.FlatSVGIcon;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Cursor;
@@ -26,7 +27,7 @@ public class Search_Item extends javax.swing.JPanel {
         lbText.setText(data.getText());
         if (data.isStory()) {
             lbText.setForeground(new Color(29, 106, 205));
-            lbIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/time.png")));
+            lbIcon.setIcon(new FlatSVGIcon(getClass().getResource("/icon/procurar_small_s.svg")));
             lbRemove.setCursor(new Cursor(Cursor.HAND_CURSOR));
         } else {
             lbRemove.setText("");

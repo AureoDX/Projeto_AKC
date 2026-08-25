@@ -36,6 +36,10 @@
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="comboBoxSuggestion5" min="-2" max="-2" attributes="0"/>
                   </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace min="-2" pref="49" max="-2" attributes="0"/>
+                      <Component id="comboBoxSuggestion3" min="-2" max="-2" attributes="0"/>
+                  </Group>
               </Group>
               <EmptySpace pref="236" max="32767" attributes="0"/>
           </Group>
@@ -48,7 +52,9 @@
               <Component id="comboBoxSuggestion5" min="-2" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="39" max="-2" attributes="0"/>
               <Component id="comboBoxSuggestion1" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="115" max="32767" attributes="0"/>
+              <EmptySpace pref="15" max="32767" attributes="0"/>
+              <Component id="comboBoxSuggestion3" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="62" max="-2" attributes="0"/>
               <Component id="comboBoxSuggestion2" min="-2" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="74" max="-2" attributes="0"/>
           </Group>
@@ -519,6 +525,8 @@
           </StringArray>
         </Property>
       </Properties>
+    </Component>
+    <Component class="combo_suggestion.ComboBoxSuggestion" name="comboBoxSuggestion3">
     </Component>
   </SubComponents>
 </Form>

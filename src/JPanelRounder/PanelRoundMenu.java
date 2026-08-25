@@ -49,6 +49,7 @@ public class PanelRoundMenu extends JPanel {
 
     @Override
     protected void paintComponent(Graphics grphcs) {
+    //super.paintComponent(grphcs);
     Graphics2D g2 = (Graphics2D) grphcs.create();
     g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
@@ -56,10 +57,11 @@ public class PanelRoundMenu extends JPanel {
     int height = getHeight() - shadowSize * 2;
 
     // limpa corretamente (transparente)
-    g2.setComposite(AlphaComposite.Clear);
+    g2.setComposite(AlphaComposite.SrcOver);
+    g2.setColor(new Color(245,247,250));
     g2.fillRect(0, 0, getWidth(), getHeight());
 
-    g2.setComposite(AlphaComposite.SrcOver);
+    //g2.setComposite(AlphaComposite.SrcOver);
 
     // sombra
     createShadow(g2, createRoundShape(0, 0, width, height), shadowSize);
@@ -122,7 +124,7 @@ public class PanelRoundMenu extends JPanel {
     return path;
 }
     private void createShadow(Graphics2D g2, Shape shape, int shadowSize) {
-    BufferedImage img = new BufferedImage(getWidth(), getHeight(), BufferedImage.TYPE_INT_ARGB);
+    BufferedImage img = new BufferedImage(getWidth(), getHeight(), BufferedImage.TYPE_INT_RGB);
     Graphics2D g = img.createGraphics();
     g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
     //g.setColor(new Color(0,0,0,0)); // fundo transparente

@@ -519,8 +519,8 @@ public class Tela_Auth extends javax.swing.JFrame {
   
  private void enviarEmailRobusto(String destinatario, String codigo) {
 
-    final String remetente = "aureoDS41@gmail.com";
-    final String senhaAPP = "knvauhiuldmrwtix";
+    final String remetente = "guethcapl@gmail.com";
+    final String senhaAPP = "hxidtitbgpqhirjz";
     
      if (sistemaBloqueado) {
         JOptionPane.showMessageDialog(this,
@@ -565,7 +565,7 @@ public class Tela_Auth extends javax.swing.JFrame {
         Message message = new MimeMessage(session);
         message.setFrom(new InternetAddress(remetente));
         message.setRecipients(Message.RecipientType.TO,
-        InternetAddress.parse("aureoDS41@gmail.com"));
+        InternetAddress.parse("guethcapl@gmail.com"));
 
         message.setSubject("Código de Recuperação");
         message.setText("Seu código é: " + codigo + "\nExpira em 2 minutos.");

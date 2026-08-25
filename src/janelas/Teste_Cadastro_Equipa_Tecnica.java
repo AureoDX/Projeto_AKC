@@ -5,6 +5,7 @@ import Notification.Notification;
 import UTIL.FotoPerfil;
 import UTIL.ManipularImagem;
 import borda_arredondada.RoundedBorder;
+import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.raven.chart.Chart;
 import combo_suggestion.ComboBoxSuggestion;
 import controle.LimiteTexto;
@@ -65,7 +66,9 @@ import visao.TelaPrincipal;
 
 public class Teste_Cadastro_Equipa_Tecnica extends javax.swing.JPanel{
 
-        File arquivoSelecionado;
+    File arquivoBilhete;
+    File arquivoContrato;
+    File arquivoLicença;
         
         public Teste_Cadastro_Equipa_Tecnica() {
         initComponents();
@@ -107,6 +110,7 @@ public class Teste_Cadastro_Equipa_Tecnica extends javax.swing.JPanel{
             }
         };
         wrapperScroll.setOpaque(false);
+        btnSelecionarImagem.setIcon(new FlatSVGIcon(getClass().getResource("/icon/photo_s.svg")));
         
         panelTopo.removeAll();
 
@@ -864,7 +868,7 @@ private void criarPainelFormulario() {
         lblCadastro_Equipa_Técnica.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblCadastro_Equipa_Técnica.setText("Cadastro Equipa Técnica");
 
-        comboJornada.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Jornada", "1º Jornada", "2º Jornada", "3º Jornada", "4º Jornada", "5º Jornada", "6º Jornada", "7º Jornada", "8º Jornada", "9º Jornada", "10º Jornada", "11º Jornada", "12º Jornada", "13º Jornada", "14º Jornada", "15º Jornada", "16º Jornada", "17º Jornada", "18º Jornada", "19º Jornada", "20º Jornada" }));
+        comboJornada.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Jornada", "1º Jornada", "2º Jornada", "3º Jornada", "4º Jornada", "5º Jornada", "6º Jornada", "7º Jornada", "8º Jornada", "9º Jornada", "10º Jornada", "11º Jornada", "12º Jornada", "13º Jornada", "14º Jornada", "15º Jornada", "16º Jornada", "17º Jornada", "18º Jornada", "19º Jornada", "20º Jornada", "21º Jornada", "22º Jornada", "23º Jornada", "24º Jornada", "25º Jornada", "26º Jornada", "27º Jornada", "28º Jornada", "29º Jornada", "30º Jornada", "31º Jornada", "32º Jornada", "33º Jornada", "34º Jornada", "35º Jornada", "36º Jornada", "37º Jornada", "38º Jornada", "39º Jornada", "40º Jornada", "41º Jornada", "42º Jornada", "43º Jornada", "44º Jornada", "45º Jornada", "46º Jornada", "47º Jornada", "48º Jornada", "49º Jornada", "50º Jornada" }));
         comboJornada.addActionListener(this::comboJornadaActionPerformed);
 
         javax.swing.GroupLayout panelTopoLayout = new javax.swing.GroupLayout(panelTopo);
@@ -1067,7 +1071,7 @@ private void criarPainelFormulario() {
             byte[] bilheteBytes = null;
 
             try {
-                FileInputStream fis = new FileInputStream(arquivoSelecionado);
+                FileInputStream fis = new FileInputStream(arquivoBilhete);
                 bilheteBytes = fis.readAllBytes();
             } catch (Exception e) {
                 e.printStackTrace();
@@ -1078,7 +1082,7 @@ private void criarPainelFormulario() {
             byte[] contratoBytes = null;
 
             try {
-                FileInputStream fis = new FileInputStream(arquivoSelecionado);
+                FileInputStream fis = new FileInputStream(arquivoContrato);
                 contratoBytes = fis.readAllBytes();
             } catch (Exception e) {
                 e.printStackTrace();
@@ -1227,9 +1231,9 @@ private void criarPainelFormulario() {
 
             try {
 
-                arquivoSelecionado = fc.getSelectedFile();
+                arquivoBilhete = fc.getSelectedFile();
 
-                txtBilhete.setText(arquivoSelecionado.getName());
+                txtBilhete.setText(arquivoBilhete.getName());
 
             } catch (Exception ex) {
 
@@ -1271,9 +1275,9 @@ private void criarPainelFormulario() {
 
             try {
 
-                arquivoSelecionado = fc.getSelectedFile();
+                arquivoContrato = fc.getSelectedFile();
 
-                txtContrato.setText(arquivoSelecionado.getName());
+                txtContrato.setText(arquivoContrato.getName());
 
             } catch (Exception ex) {
 

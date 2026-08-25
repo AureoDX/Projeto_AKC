@@ -3,6 +3,7 @@ package janelas;
 import Notification.Notification;
 import UTIL.FotoPerfil;
 import UTIL.ManipularImagem;
+import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.raven.chart.Chart;
 import conexaoBD.ConnectionFactory;
 import controle.ImagensDao;
@@ -61,6 +62,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
+import modelo.Cad_Jogadores_Bean;
 import modelo.Cad_equipa_tecnica_Bean;
 import net.miginfocom.swing.MigLayout;
 import org.springframework.util.StringUtils;
@@ -94,31 +96,28 @@ public class Janela_Pesquisa_Equipa_Tecnica extends javax.swing.JPanel {
         panelCentral.setLayout(new MigLayout("insets 0, fill, align center top", "[grow]", "[]"));
         panelCentral.setBackground(new Color(245, 247, 250));
        // panelCentral.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        panelCentral.add(panelDesign, "growx, pushy");
+        //panelCentral.add(panelDesign, "growx, pushy");
         panelCentral.setOpaque(false);
         
         JPanel wrapperScroll = new JPanel(new MigLayout(
         "insets 0, fill",
         "[grow]",
-        "[top]"
-        )) {
-           /* @Override
-            public Dimension getPreferredSize() {
-                if (getParent() != null) {
-                    return new Dimension(getParent().getWidth(), super.getPreferredSize().height);
-                }
-                return super.getPreferredSize();
-            }*/
-        };
+        "[grow]"
+        ));
         wrapperScroll.setOpaque(false);
         
-        lblEpoca.setPreferredSize(new Dimension(140, 35));
+       // lblEpoca.setPreferredSize(new Dimension(140, 35));
+       criarPanelTopo();
+       lblPesquisa.setIcon(new FlatSVGIcon(getClass().getResource("/icon/procurar_small_s.svg")));
+       btnAtualizar.setIcon(new FlatSVGIcon(getClass().getResource("/icon/photo_s.svg")));
+       lblProcurar.setIcon(new FlatSVGIcon(getClass().getResource("/icon/procurar_s.svg")));
+       lblDeletar.setIcon(new FlatSVGIcon(getClass().getResource("/icon/delete_tudo_ss.svg")));
  
         // PANEL DESIGN
         panelDesign.setLayout(new MigLayout(
-        "wrap 1, insets 0, fillx",
+        "wrap 1, insets 0, fill",
         "[grow]",
-        "[]10[]15[]15[]15[]"
+        "[]10[]15[]15[]15[grow]"
         ));
         panelDesign.setBackground(new Color(245, 247, 250));
         panelDesign.setOpaque(false);
@@ -135,9 +134,9 @@ public class Janela_Pesquisa_Equipa_Tecnica extends javax.swing.JPanel {
         JPanel panelDireita = new JPanel(new MigLayout("insets 0", "[]5[]5[]", "[]"));
         panelDireita.setOpaque(false);
         
-        panelDireita.add(lblIconeFechar, "gap 10");
-        panelDireita.add(lblProcurar, " gap 10");
-        panelDireita.add(lblDeletar, " gap 10");
+        panelDireita.add(lblIconeFechar);
+        panelDireita.add(lblProcurar, " gap 15");
+        panelDireita.add(lblDeletar, " gap 15");
         
         panelProcurar.add(panelDireita, "right");
 
@@ -146,7 +145,7 @@ public class Janela_Pesquisa_Equipa_Tecnica extends javax.swing.JPanel {
         panelDesign.add(panelProcurar, "center, w min(100%,700px)");
         panelDesign.add(panelTags, "center, w min(100%,700px)");
         
-         // PANEL TAGS
+        // PANEL TAGS
         panelTags.setLayout(new MigLayout(
         "insets 0, align center, gap 10", // 🔥 centraliza tudo
         "[][][][][][]",  // botões com espaçamento
@@ -160,7 +159,7 @@ public class Janela_Pesquisa_Equipa_Tecnica extends javax.swing.JPanel {
         panelTags.add(btnSub_17, "h 50!");
         panelTags.add(btnSub_20, "h 50!");
         panelTags.add(btnSeniores, "h 50!");
-        
+          
         panelTags.add(criarSeparador(), "span 2, growx, h 2!, gapbottom 5");
         
         JPanel panelConteudo = new JPanel(new MigLayout(
@@ -171,7 +170,7 @@ public class Janela_Pesquisa_Equipa_Tecnica extends javax.swing.JPanel {
         panelConteudo.setBackground(new Color(245, 247, 250));
         panelConteudo.setOpaque(false);
         
-        panelDesign.add(panelConteudo, "growx, alignx center");
+        panelDesign.add(panelConteudo, "growx, growy, pushy");
 
         // 🔹 LINHA 1 → FOTO + CARD
         panelConteudo.add(panelFotoMembroTécnico, "w 255!, growy");
@@ -180,12 +179,18 @@ public class Janela_Pesquisa_Equipa_Tecnica extends javax.swing.JPanel {
         panelConteudo.add(panelDadosGerais, "growx, h 350!");
 
         // 🔹 LINHA 3 → DADOS JOGADOR (TABELA)
-        panelConteudo.add(panelDadosEquipaTécnica, "span 2, growx");
-        table.setPreferredSize(new Dimension(750, 370));
+        panelConteudo.add(panelDadosEquipaTécnica, "span 2, grow, push");
+        table.setPreferredScrollableViewportSize(new Dimension(750, 370));
+        table.setFillsViewportHeight(true);
+
+        spTable.revalidate();
+        spTable.repaint();
+        panelDadosEquipaTécnica.revalidate();
+        panelDadosEquipaTécnica.repaint();
 
         // ADICIONA AO CENTRAL
         //panelDesign.add(panelConteudo, "growx, alignx center");
-        wrapperScroll.add(panelDesign, "alignx center, top, w min(90%,900px)");
+        wrapperScroll.add(panelDesign, "growx, pushx, w min(90%,900px)");
         
         
         criarPainelFormulario();
@@ -258,7 +263,6 @@ public class Janela_Pesquisa_Equipa_Tecnica extends javax.swing.JPanel {
         
         // Listar os jogadores
         Listar();
-        criarPanelTopo();
         selecionarBotao(btnTodos);
         botãoTags();
              
@@ -286,28 +290,46 @@ public class Janela_Pesquisa_Equipa_Tecnica extends javax.swing.JPanel {
     }
     
     private void criarPanelTopo() {
-        panelTopo.setLayout(new MigLayout(
+        
+    panelTopo.removeAll();
+    panelTopo.setLayout(new MigLayout(
         "insets 0, fillx",
-        "[left][grow][right]",
+        "[left][grow][right][right]",
         "[]"
-        ));
-    
-        panelTopo.add(lblCadastro_Equipa_Técnica, "cell 0 0, align left");
+    ));
 
-        // 🔥 direita (mesma célula com split)
-        panelTopo.add(jLabel1, "cell 2 0, split 2, aligny center");
-        panelTopo.add(lblEpoca, "aligny center");
-        lblEpoca.setOpaque(false);
-        jLabel1.setOpaque(false);
-        
-        Dimension tamanho = new Dimension(50, 35);
-        jLabel1.setPreferredSize(tamanho);
-        lblEpoca.setPreferredSize(tamanho);
-        jLabel1.setBackground(Color.BLUE);
-        lblEpoca.setBackground(Color.red);
-        
-        panelTopo.revalidate();
-        panelTopo.repaint();
+    // ================= ESQUERDA =================
+    panelTopo.add(lblCadastro_Equipa_Técnica, "cell 0 0, align left");
+
+    // espaço flexível
+    panelTopo.add(new JLabel(), "cell 1 0, growx");
+
+    // ================= DIREITA =================
+
+    // Época
+    JPanel panelEpoca = new JPanel(new MigLayout(
+        "insets 0",
+        "[][grow]",
+        "[]"
+    ));
+    panelEpoca.setOpaque(false);
+
+    panelEpoca.add(lblTituloEpoca);
+    panelEpoca.add(lblEpoca, "w 80!, h 35!");
+
+    // adiciona lado a lado (direita)
+    JPanel painelDireito = new JPanel(new MigLayout(
+        "insets 0, gapx 20",
+        "[][grow]",
+        "[]"
+    ));
+    painelDireito.setOpaque(false);
+    painelDireito.add(panelEpoca);
+
+    panelTopo.add(painelDireito, "cell 2 0, align right");
+
+    panelTopo.revalidate();
+    panelTopo.repaint();
     }
     
     private ImageIcon imagemCover(ImageIcon icon, int w, int h) {
@@ -682,7 +704,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
     // Mostrar Equipa Técnica na Tabela:
     private void Listar() throws SQLException {
         // Obter o modelo atual da tabela
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel(); 
+        modelo = (DefaultTableModel) table.getModel(); 
         
         // 🔥 remover filtros
         if (table.getRowSorter() != null) {
@@ -694,6 +716,12 @@ private void configurarTabelaComCheckbox() throws SQLException {
         
         // Buscar dados do banco
         Cad_equipa_tecnica_Dao jdao = new Cad_equipa_tecnica_Dao();
+        
+        List<Cad_equipa_tecnica_Bean> membros = jdao.Cadastro();
+
+        System.out.println("================================");
+        System.out.println("TOTAL NO BANCO: " + membros.size());
+        System.out.println("================================");
         
         // Adicionar cada membro da equipa técnica à tabela
         for (Cad_equipa_tecnica_Bean p : jdao.Cadastro()) {
@@ -713,16 +741,21 @@ private void configurarTabelaComCheckbox() throws SQLException {
                 p.getAmarelo(),
                 p.getVermelho(),
                 p.getData_registo(),
+                null,
             });           
         }   
         // 🔥 força atualização visual
     modelo.fireTableDataChanged();
+    
+    System.out.println("TOTAL NA JTable: " + modelo.getRowCount());
+    System.out.println("Linhas: " + table.getRowCount());
+    
     }
     
     // Método útil para obter os jogadores selecionados
     public List<Cad_equipa_tecnica_Bean> getequipatecnicaSelecionados() throws SQLException {
         List<Cad_equipa_tecnica_Bean> selecionados = new ArrayList<>();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        modelo = (DefaultTableModel) table.getModel();
         
         // Buscar todos os dados da Equipa Técnica novamente para referência
         Cad_equipa_tecnica_Dao jdao = new Cad_equipa_tecnica_Dao();
@@ -744,7 +777,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
     //Buscar o Resultado da Tabela de Pesquisa:
     
     public void buscarResult(String nomecompleto) throws SQLException {
-    DefaultTableModel modelo = (DefaultTableModel) table.getModel(); 
+    modelo = (DefaultTableModel) table.getModel(); 
     modelo.setNumRows(0);
     Cad_equipa_tecnica_Dao pdao = new Cad_equipa_tecnica_Dao();
 
@@ -830,8 +863,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         
         btnEscolinha.addActionListener(e -> {
         selecionarBotao(btnEscolinha);
-        TelaPrincipal frame = new TelaPrincipal();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        modelo = (DefaultTableModel) table.getModel();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modelo);
 
         table.setRowSorter(sorter);
@@ -840,7 +872,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         String filtro1 = "Escolinha";
       
         sorter.setRowFilter(RowFilter.regexFilter(filtro1, 9));
-        limparCamposDadosPessoais();
+        limparCampos();
         });
         
         //-------------------------------------
@@ -848,8 +880,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         
          btnSub_13.addActionListener(e -> {
         selecionarBotao(btnSub_13);
-        TelaPrincipal frame = new TelaPrincipal();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        modelo = (DefaultTableModel) table.getModel();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modelo);
 
         table.setRowSorter(sorter);
@@ -857,16 +888,15 @@ private void configurarTabelaComCheckbox() throws SQLException {
         // valor do filtro (ex: Sub-13)
         String filtro1 = "Sub-13";
         sorter.setRowFilter(RowFilter.regexFilter(filtro1, 9));
-        limparCamposDadosPessoais();
+        limparCampos();
         });
     
         //------------------------------------
         // SUB-15
         
         btnSub_15.addActionListener(e -> {
-        selecionarBotao(btnSub_15);
-         TelaPrincipal frame = new TelaPrincipal();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        selecionarBotao(btnSub_15);        
+        modelo = (DefaultTableModel) table.getModel();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modelo);
 
         table.setRowSorter(sorter);
@@ -875,7 +905,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         String filtro1 = "Sub-15";
 
         sorter.setRowFilter(RowFilter.regexFilter(filtro1, 9));
-        limparCamposDadosPessoais();
+        limparCampos();
         });
         
         //------------------------------------
@@ -883,9 +913,8 @@ private void configurarTabelaComCheckbox() throws SQLException {
         // SENIORES
                       
         btnSeniores.addActionListener(e -> {
-        selecionarBotao(btnSeniores);
-          TelaPrincipal frame = new TelaPrincipal();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        selecionarBotao(btnSeniores);     
+        modelo = (DefaultTableModel) table.getModel();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modelo);
 
         table.setRowSorter(sorter);
@@ -893,16 +922,15 @@ private void configurarTabelaComCheckbox() throws SQLException {
         // valor do filtro (ex: Seniores)
         String filtro1 = "Seniores";
         sorter.setRowFilter(RowFilter.regexFilter(filtro1, 9));
-        limparCamposDadosPessoais();
+        limparCampos();
         });
         
         //------------------------------------
         // SUB-20
         
         btnSub_20.addActionListener(e -> {
-        selecionarBotao(btnSub_20);
-         TelaPrincipal frame = new TelaPrincipal();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        selecionarBotao(btnSub_20);      
+        modelo = (DefaultTableModel) table.getModel();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modelo);
 
         table.setRowSorter(sorter);
@@ -911,7 +939,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         String filtro1 = "Sub-20";
 
         sorter.setRowFilter(RowFilter.regexFilter(filtro1, 9));
-        limparCamposDadosPessoais();
+        limparCampos();
         });
         
         //---------------------------------
@@ -919,8 +947,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         
         btnSub_17.addActionListener(e -> {
         selecionarBotao(btnSub_17);
-         TelaPrincipal frame = new TelaPrincipal();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        modelo = (DefaultTableModel) table.getModel();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modelo);
 
         table.setRowSorter(sorter);
@@ -929,7 +956,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         String filtro1 = "Sub-17";   
 
         sorter.setRowFilter(RowFilter.regexFilter(filtro1, 9));
-        limparCamposDadosPessoais();
+        limparCampos();
         });
         
         //---------------------------------
@@ -940,9 +967,10 @@ private void configurarTabelaComCheckbox() throws SQLException {
             try {
                 mostrarTodos();
             } catch (SQLException ex) {
-                System.getLogger(Janela_Convocado.class.getName()).log(Level.ERROR, (String) null, ex);
+                System.getLogger(Janela_Pesquisa_Equipa_Tecnica.class.getName()).log(Level.ERROR, (String) null, ex);
             }
         });
+         limparCampos();
     }
     
     public static byte[] getImgBytesComCompressao(BufferedImage image, float qualidade) throws IOException {
@@ -998,13 +1026,21 @@ private void configurarTabelaComCheckbox() throws SQLException {
 
     return redimensionarImagemHQ(img, novaLargura, novaAltura);
 }
-     private void limparCamposDadosPessoais () {
+    private void limparCamposDadosPessoais () {
         
     lblEpoca.setText("");            
     txtBilhete.setText("");
     txtContrato.setText("");
     lblFoto.setIcon(iconePadrao);
+    txtProcurar.setText("");
      }
+     
+    private void limparCampos() {
+    txtBilhete.setText("");
+    txtContrato.setText("");
+    lblFoto.setIcon(iconePadrao);
+    txtProcurar.setText("");
+    }
    // Ícone padrão da foto
     Icon iconePadrao = new ImageIcon(getClass().getResource("/icon/icons8-convidado-masculino-100.png")); 
     @SuppressWarnings("unchecked")
@@ -1016,7 +1052,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         panelDesign = new javax.swing.JPanel();
         panelTopo = new javax.swing.JPanel();
         lblCadastro_Equipa_Técnica = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
+        lblTituloEpoca = new javax.swing.JLabel();
         lblEpoca = new javax.swing.JLabel();
         panelFotoMembroTécnico = new JPanelRounder.PanelRound();
         btnAtualizar = new buttonGradient.ButtonGradient();
@@ -1055,7 +1091,6 @@ private void configurarTabelaComCheckbox() throws SQLException {
         sp.setPreferredSize(new java.awt.Dimension(732, 890));
 
         panelCentral.setBackground(new java.awt.Color(255, 255, 255));
-        panelCentral.setPreferredSize(new java.awt.Dimension(702, 890));
 
         panelDesign.setBackground(new java.awt.Color(255, 255, 255));
         panelDesign.setPreferredSize(new java.awt.Dimension(700, 772));
@@ -1065,8 +1100,8 @@ private void configurarTabelaComCheckbox() throws SQLException {
         lblCadastro_Equipa_Técnica.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblCadastro_Equipa_Técnica.setText("Procurar Equipa Técnica");
 
-        jLabel1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel1.setText("ÉPOCA");
+        lblTituloEpoca.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        lblTituloEpoca.setText("ÉPOCA");
 
         lblEpoca.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
 
@@ -1078,7 +1113,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
                 .addContainerGap()
                 .addComponent(lblCadastro_Equipa_Técnica)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 329, Short.MAX_VALUE)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblTituloEpoca, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblEpoca, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -1089,7 +1124,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
                 .addContainerGap()
                 .addGroup(panelTopoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelTopoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblTituloEpoca, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(lblEpoca, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(lblCadastro_Equipa_Técnica, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -1341,6 +1376,8 @@ private void configurarTabelaComCheckbox() throws SQLException {
                 .addContainerGap())
         );
 
+        panelDadosEquipaTécnica.setPreferredSize(new java.awt.Dimension(680, 486));
+
         spTable.setBackground(new java.awt.Color(255, 255, 255));
         spTable.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         spTable.setVerifyInputWhenFocusTarget(false);
@@ -1367,14 +1404,14 @@ private void configurarTabelaComCheckbox() throws SQLException {
             panelDadosEquipaTécnicaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelDadosEquipaTécnicaLayout.createSequentialGroup()
                 .addGap(14, 14, 14)
-                .addComponent(spTable, javax.swing.GroupLayout.DEFAULT_SIZE, 633, Short.MAX_VALUE)
+                .addComponent(spTable, javax.swing.GroupLayout.DEFAULT_SIZE, 628, Short.MAX_VALUE)
                 .addGap(14, 14, 14))
         );
         panelDadosEquipaTécnicaLayout.setVerticalGroup(
             panelDadosEquipaTécnicaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelDadosEquipaTécnicaLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(spTable, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(spTable, javax.swing.GroupLayout.PREFERRED_SIZE, 450, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -1486,7 +1523,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         panelDesignLayout.setVerticalGroup(
             panelDesignLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelDesignLayout.createSequentialGroup()
-                .addContainerGap(149, Short.MAX_VALUE)
+                .addContainerGap(63, Short.MAX_VALUE)
                 .addComponent(panelTags, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(33, 33, 33)
                 .addGroup(panelDesignLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -1508,15 +1545,15 @@ private void configurarTabelaComCheckbox() throws SQLException {
         panelCentral.setLayout(panelCentralLayout);
         panelCentralLayout.setHorizontalGroup(
             panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 720, Short.MAX_VALUE)
+            .addGap(0, 744, Short.MAX_VALUE)
             .addGroup(panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(panelDesign, javax.swing.GroupLayout.DEFAULT_SIZE, 720, Short.MAX_VALUE))
+                .addComponent(panelDesign, javax.swing.GroupLayout.PREFERRED_SIZE, 744, Short.MAX_VALUE))
         );
         panelCentralLayout.setVerticalGroup(
             panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 890, Short.MAX_VALUE)
+            .addGap(0, 916, Short.MAX_VALUE)
             .addGroup(panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(panelDesign, javax.swing.GroupLayout.DEFAULT_SIZE, 890, Short.MAX_VALUE))
+                .addComponent(panelDesign, javax.swing.GroupLayout.DEFAULT_SIZE, 916, Short.MAX_VALUE))
         );
 
         sp.setViewportView(panelCentral);
@@ -1617,11 +1654,6 @@ private void configurarTabelaComCheckbox() throws SQLException {
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
-            lblFoto.setIcon(iconePadrao);
-            lblEpoca.setText("");
-            lblID.setText("");
-            txtBilhete.setText("");
-            txtContrato.setText("");
 
         } else {
 
@@ -1777,8 +1809,8 @@ private void configurarTabelaComCheckbox() throws SQLException {
 
     private void txtProcurarMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtProcurarMouseReleased
         // TODO add your handling code here:
-        String fMaiuscula = StringUtils.capitalize(txtProcurar.getText());
-        txtProcurar.setText(fMaiuscula);
+        /*String fMaiuscula = StringUtils.capitalize(txtProcurar.getText());
+        txtProcurar.setText(fMaiuscula);*/
         /* try {
             buscarResult(fMaiuscula);
         } catch (SQLException ex) {
@@ -1829,8 +1861,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
                 System.getLogger(Janela_Pesquisa_Equipa_Tecnica.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
 
-            lblIconeFechar.setIcon(new javax.swing.ImageIcon(
-                getClass().getResource("/icon/close (1).png")
+            lblIconeFechar.setIcon(new FlatSVGIcon(getClass().getResource("/icon/close_s.svg")
             ));
         }
     }//GEN-LAST:event_txtProcurarKeyReleased
@@ -1838,13 +1869,9 @@ private void configurarTabelaComCheckbox() throws SQLException {
     private void lblIconeFecharMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblIconeFecharMouseClicked
         // TODO add your handling code here:
         lblIconeFechar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        //limparCamposDadosPessoais();
         txtProcurar.setText("");
         lblIconeFechar.setIcon(null);
-        lblFoto.setIcon(iconePadrao);
-        lblEpoca.setText("");
-        lblID.setText("");
-        txtBilhete.setText("");
-        txtContrato.setText("");
     }//GEN-LAST:event_lblIconeFecharMouseClicked
 
     private void lblIconeFecharMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblIconeFecharMouseEntered
@@ -2027,7 +2054,6 @@ private void configurarTabelaComCheckbox() throws SQLException {
     private controle.ButtonBadges btnTodos;
     private javax.swing.JButton btnVerArquivo;
     private javax.swing.JButton btnVerArquivoContrato;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
@@ -2040,6 +2066,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
     private javax.swing.JLabel lblIconeFechar;
     private javax.swing.JLabel lblPesquisa;
     private javax.swing.JLabel lblProcurar;
+    private javax.swing.JLabel lblTituloEpoca;
     private javax.swing.JPanel panelCentral;
     private JPanelRounder.PanelRound panelDadosEquipaTécnica;
     private JPanelRounder.PanelRound panelDadosGerais;

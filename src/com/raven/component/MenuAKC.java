@@ -74,7 +74,7 @@ public class MenuAKC extends javax.swing.JPanel {
         Color corMenu = new Color(45, 59, 90); // 🔥 fundo profissional
         
         PanelRoundMenu pbg = new PanelRoundMenu();
-        pbg.setOpaque(true);
+        pbg.setOpaque(false);
         pbg.setBackground(new Color(45, 59, 90));
         pbg.setGradientColor(new Color(45, 59, 100));
         pbg.setLayout(new BorderLayout());
@@ -163,8 +163,9 @@ public class MenuAKC extends javax.swing.JPanel {
         addMenu(new ModelMenu(new FlatSVGIcon(getClass().getResource("/icons_menu/home_s.svg")),"Início"));
         addMenu(new ModelMenu(new FlatSVGIcon(getClass().getResource("/icons_menu/cadastro_s.svg")),"Cadastro","Jogadores","Equipa Técnica"));
         addMenu(new ModelMenu(new FlatSVGIcon(getClass().getResource("/icons_menu/procurar_s.svg")),"Pesquisa", "Jogadores", "Equipa Técnica"));
-        addMenu(new ModelMenu(new FlatSVGIcon(getClass().getResource("/icons_menu/provincial_s.svg")),"Provincial","Cadastro","Convocados"));
-        addMenu(new ModelMenu(new FlatSVGIcon(getClass().getResource("/icons_menu/torneio_s.svg")),"Torneio","Cadastro","Convocados"));
+        addMenu(new ModelMenu(new FlatSVGIcon(getClass().getResource("/icons_menu/provincial_s.svg")),"Provincial","Dados-Estatísticos","Convocados"));
+        addMenu(new ModelMenu(new FlatSVGIcon(getClass().getResource("/icons_menu/torneio_s.svg")),"Torneio","Dados-Estatísticos","Convocados"));
+        addMenu(new ModelMenu(new FlatSVGIcon(getClass().getResource("/icons_menu/Ajuda.svg")),"Ajuda"));
         
         /*addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/icons_menu/Home.png")),"Início"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/icons_menu/Cadastro(1).png")), "Cadastro","Jogadores","Equipa Técnica"));

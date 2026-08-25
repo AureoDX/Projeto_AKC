@@ -15,6 +15,7 @@ import org.jdesktop.animation.timing.Animator;
 import org.jdesktop.animation.timing.TimingTargetAdapter;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLightLaf;
+import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.raven.component.LogoMenu;
 import conexaoBD.ConnectionFactory;
 import java.awt.BorderLayout;
@@ -22,7 +23,9 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.Image;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
@@ -30,6 +33,7 @@ import java.awt.event.ComponentEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.net.URL;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -38,6 +42,7 @@ import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
+import javax.swing.ToolTipManager;
 import javax.swing.UIManager;
 
 public class TelaPrincipal extends javax.swing.JFrame {
@@ -52,11 +57,10 @@ public class TelaPrincipal extends javax.swing.JFrame {
    
     
     public TelaPrincipal() {
-        //setUndecorated(true);
-        initComponents();       
-        setUndecorated(true); 
+        initComponents();     
+        setUndecorated(true);
         
-        setBackground(new Color(0, 0, 0, 0));
+        setBackground(new Color(255, 255, 255, 1));
         setLocationRelativeTo(null);
         init();           
         
@@ -74,25 +78,23 @@ public class TelaPrincipal extends javax.swing.JFrame {
                     evt.getYOnScreen() - yMouse
                 );
             }
-        });
-        
-        
+        });       
        
     }
     
     
-    private ImageIcon redimensionarIcon(String path, int largura, int altura) {
+private FlatSVGIcon redimensionarSVG(String path, int largura, int altura) {
 
-    ImageIcon icon = new ImageIcon(getClass().getResource(path));
-    Image img = icon.getImage();
+    URL url = getClass().getResource(path);
 
-    Image imgRedimensionada = img.getScaledInstance(
-            largura,
-            altura,
-            Image.SCALE_SMOOTH
-    );
+    if (url == null) {
+        System.out.println("SVG não encontrado: " + path);
+        return null;
+    }
 
-    return new ImageIcon(imgRedimensionada);
+    FlatSVGIcon icon = new FlatSVGIcon(url);
+
+    return icon.derive(largura, altura);
 }
     
  
@@ -105,85 +107,190 @@ private void criarTopoBotoes() {
     JButton btnMax = new JButton();
     JButton btnMin = new JButton();
 
-    btnClose.setIcon(redimensionarIcon("/icon/close (2).png", 12, 12));
-    btnMin.setIcon(redimensionarIcon("/icon/minimize.png", 12, 12));
-    btnMax.setIcon(redimensionarIcon("/icon/window.png", 12, 12));
+    // Ícones
+    btnMin.setIcon(redimensionarSVG("/icon/btn_minimize_gray.svg", 18, 18));
+     btnMax.setIcon(redimensionarSVG("/icon/btn_maximize.svg", 18, 18));
+     btnClose.setIcon(redimensionarSVG("/icon/btn_close.svg", 18, 18));
 
     JButton[] botoes = {btnMin, btnMax, btnClose};
 
     for (JButton b : botoes) {
 
-        // 🔥 REMOVE QUALQUER VISUAL PADRÃO
+        // ==============================
+        // Configuração básica do JButton
+        // ==============================
+
         b.setFocusPainted(false);
         b.setBorderPainted(false);
-        b.setContentAreaFilled(false);
-        b.setOpaque(false);
 
-        // 🔥 FlatLaf clean
-        b.putClientProperty("JButton.buttonType", "borderless");
+        b.setMargin(new Insets(0, 0, 0, 0));
 
         b.setPreferredSize(new Dimension(36, 26));
+
         b.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-        b.addMouseListener(new java.awt.event.MouseAdapter() {
+        // ==============================
+        // FlatLaf
+        // ==============================
 
-            @Override
-            public void mouseEntered(java.awt.event.MouseEvent e) {
+        b.putClientProperty(
+            "JButton.buttonType",
+            "borderless"
+        );
 
-                // 🔥 ativa desenho só no hover
-                b.setOpaque(true);
-                b.setContentAreaFilled(true);
-
-                if (b == btnClose) {
-                    b.setBackground(new Color(229, 57, 54)); // 🔴 vermelho
-                } else {
-                    b.setBackground(new Color(0, 0, 0, 40)); // cinza leve
-                }
-            }
-
-            @Override
-            public void mouseExited(java.awt.event.MouseEvent e) {
-
-                // 🔥 volta invisível
-                b.setOpaque(false);
-                b.setContentAreaFilled(false);
-                b.setBackground(new Color(0,0,0,0));
-            }
-        });
+        // Mantém o botão sem fundo retangular
+        // e permite o hover arredondado.
+        b.putClientProperty(
+            "FlatLaf.style",
+            "arc: 999; borderWidth: 0; " +
+            "background: null; " +
+            "pressedBackground: null; " +
+            "focusColor: null"
+        );
     }
 
-    // ações
+    // ==========================================
+    // HOVER - MINIMIZAR
+    // ==========================================
+
+    btnMin.putClientProperty(
+        "FlatLaf.style",
+        "arc: 999; " +
+        "borderWidth: 0; " +
+        "background: null; " +
+        "hoverBackground: #E0E0E0; " +
+        "pressedBackground: #D0D0D0; " +
+        "focusColor: null"
+    );
+
+    // ==========================================
+    // HOVER - MAXIMIZAR
+    // ==========================================
+
+    btnMax.putClientProperty(
+        "FlatLaf.style",
+        "arc: 999; " +
+        "borderWidth: 0; " +
+        "background: null; " +
+        "hoverBackground: #E0E0E0; " +
+        "pressedBackground: #D0D0D0; " +
+        "focusColor: null"
+    );
+
+    // ==========================================
+    // HOVER - FECHAR
+    // ==========================================
+
+    btnClose.putClientProperty(
+    "JButton.buttonType",
+    "borderless"
+    );
+
+    btnClose.putClientProperty(
+        "FlatLaf.style",
+        "arc: 999; " +
+        "borderWidth: 0; " +
+        "background: null; " +
+        "hoverBackground: #E53935; " +
+        "pressedBackground: #C62828; " +
+        "focusColor: null"
+    );
+    
+    btnClose.addMouseListener(new MouseAdapter() {
+
+    @Override
+    public void mouseEntered(MouseEvent e) {
+
+        btnClose.putClientProperty(
+            "FlatLaf.style",
+            "arc: 999; " +
+            "borderWidth: 0; " +
+            "background: #E53935; " +
+            "hoverBackground: #E53935; " +
+            "pressedBackground: #C62828; " +
+            "focusColor: null"
+        );
+
+        btnClose.repaint();
+    }
+
+    @Override
+    public void mouseExited(MouseEvent e) {
+
+        btnClose.putClientProperty(
+            "FlatLaf.style",
+            "arc: 999; " +
+            "borderWidth: 0; " +
+            "background: null; " +
+            "hoverBackground: null; " +
+            "pressedBackground: null; " +
+            "focusColor: null"
+        );
+
+        btnClose.repaint();
+    }
+    });
+
+    // ==========================================
+    // AÇÕES
+    // ==========================================
+
     btnClose.addActionListener(e -> System.exit(0));
-    btnMin.addActionListener(e -> setState(JFrame.ICONIFIED));
+
+    btnMin.addActionListener(e ->
+        setState(JFrame.ICONIFIED)
+    );
 
     btnMax.addActionListener(e -> {
+
         if (getExtendedState() == JFrame.MAXIMIZED_BOTH) {
+
             setExtendedState(JFrame.NORMAL);
+
             setSize(1023, 683);
+
             setLocationRelativeTo(null);
+
         } else {
+
             setExtendedState(JFrame.MAXIMIZED_BOTH);
         }
     });
+
+    // ==========================================
+    // ADICIONAR BOTÕES
+    // ==========================================
 
     topBarWrapper.add(btnMin);
     topBarWrapper.add(btnMax);
     topBarWrapper.add(btnClose);
 
-    getLayeredPane().add(topBarWrapper, JLayeredPane.PALETTE_LAYER);
+    getLayeredPane().add(
+        topBarWrapper,
+        JLayeredPane.PALETTE_LAYER
+    );
+
+    // ==========================================
+    // POSICIONAR TOPO
+    // ==========================================
 
     addComponentListener(new java.awt.event.ComponentAdapter() {
+
         @Override
-        public void componentResized(java.awt.event.ComponentEvent e) {
+        public void componentResized(
+                java.awt.event.ComponentEvent e) {
+
             positionTopBar();
         }
 
         @Override
-        public void componentShown(java.awt.event.ComponentEvent e) {
+        public void componentShown(
+                java.awt.event.ComponentEvent e) {
+
             positionTopBar();
         }
     });
-    }
+}
 private void positionTopBar() {
     if (topBarWrapper == null) return;
 
@@ -314,12 +421,13 @@ private void positionTopBar() {
                 
                 }
                 break;}
-
-                /*case 6:  {
-                    // JORNADAS
-                    main.showForm(new Janela_Jornadas());
-                    break;
-                }*/
+                    
+                break;
+                
+                case 6:  {
+                    // AJUDA
+                    main.showForm(new Janela_Ajuda());
+                    break;}
                 }    
         });
 

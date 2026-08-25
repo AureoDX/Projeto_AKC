@@ -102,27 +102,31 @@ public class Janela_Convocado_Torneio extends javax.swing.JPanel {
         panelCentral.setOpaque(false);
 
         // 🔥 CORRIGIDO
-        panelCentral.add(panelDesign, "grow, push");
+        //panelCentral.add(panelDesign, "grow, push");
 
 
         // =========================
-        // WRAPPER
+        // WRAPPERSCROLL
         // =========================
         JPanel wrapperScroll = new JPanel(new MigLayout(
-            "insets 0, fillx",
+            "insets 0, fill",
             "[grow]",
-            "[top]"
+            "[grow]"
         ));
         wrapperScroll.setOpaque(false);
+        
+       lblPesquisa.setIcon(new FlatSVGIcon(getClass().getResource("/icon/procurar_small_s.svg")));
+       lblProcurar.setIcon(new FlatSVGIcon(getClass().getResource("/icon/procurar_s.svg")));
+       lblDeletar.setIcon(new FlatSVGIcon(getClass().getResource("/icon/delete_tudo_ss.svg")));
 
 
         // =========================
         // PANEL DESIGN
         // =========================
         panelDesign.setLayout(new MigLayout(
-            "wrap 1, insets 0, fillx",
-            "[grow]",
-            "[]10[]15[]15[]15[]"
+        "wrap 1, insets 0, fill",
+        "[grow]",
+        "[]10[]15[]15[]15[grow]"
         ));
         panelDesign.setBackground(new Color(245, 247, 250));
         panelDesign.setOpaque(false);
@@ -144,8 +148,8 @@ public class Janela_Convocado_Torneio extends javax.swing.JPanel {
         panelDireita.setOpaque(false);
 
         panelDireita.add(lblIconeFechar);
-        panelDireita.add(lblProcurar);
-        panelDireita.add(lblDeletar);
+        panelDireita.add(lblProcurar, " gap 15");
+        panelDireita.add(lblDeletar, " gap 15");
 
         panelProcurar.add(panelDireita, "right");
 
@@ -178,13 +182,13 @@ public class Janela_Convocado_Torneio extends javax.swing.JPanel {
         // PANEL CONTEÚDO (RESPONSIVO)
         // =========================
         JPanel panelConteudo = new JPanel(new MigLayout(
-            "wrap 2, gap 10 10, insets 0, fillx",
+            "wrap 2, gap 10 10, insets 0",
             "[250!][grow]",
             "[][grow][][grow]"
         ));
         panelConteudo.setOpaque(false);
 
-        panelDesign.add(panelConteudo, "growx, alignx center");
+        panelDesign.add(panelConteudo, "growx, growy, pushy");
 
 
         // 🔹 LINHA 1
@@ -211,10 +215,15 @@ public class Janela_Convocado_Torneio extends javax.swing.JPanel {
 
 
         // 🔹 LINHA 4
-        panelConteudo.add(panelDadosJogador, "span 2, grow");
+        panelConteudo.add(panelDadosJogador, "span 2, grow, push");
 
         table.setPreferredScrollableViewportSize(new Dimension(750, 370));
         table.setFillsViewportHeight(true);
+        
+        spTable.revalidate();
+        spTable.repaint();
+        panelDadosJogador.revalidate();
+        panelDadosJogador.repaint();
 
 
         // =========================
@@ -491,7 +500,7 @@ public class Janela_Convocado_Torneio extends javax.swing.JPanel {
         "[]"
     ));
     panelEpoca.setOpaque(false);
-    panelEpoca.add(Título("ÉPOCA"));
+    panelEpoca.add(jLabel1);
     panelEpoca.add(lblEpoca, "w 80!, h 35!");
 
     // adiciona lado a lado (direita)
@@ -756,7 +765,7 @@ public class Janela_Convocado_Torneio extends javax.swing.JPanel {
     panelFotodoJogador.removeAll();
 
     panelFotodoJogador.setLayout(new MigLayout(
-        "wrap 2, insets 3, gap 20 15",
+        "wrap 2, insets 3, gap 10 15",
         "[left][grow]"
     ));
     
@@ -943,7 +952,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
     // =========================
     // ÍCONE DELETE
     // =========================
-    ImageIcon iconDelete = new ImageIcon(getClass().getResource("/icon/delete.png"));
+    FlatSVGIcon iconDelete = new FlatSVGIcon(getClass().getResource("/icon/delete_s.svg"));
 
     int colDelete = table.getColumnCount() - 1;
 
@@ -1028,7 +1037,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
     // Mostrar Jogadores na Tabela:
     private void Listar() throws SQLException {
         // Obter o modelo atual da tabela
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        modelo = (DefaultTableModel) table.getModel();
         
          // 🔥 remover filtros
         if (table.getRowSorter() != null) {
@@ -1040,6 +1049,11 @@ private void configurarTabelaComCheckbox() throws SQLException {
         
         // Buscar dados do banco
         Cad_Torneio_Dao jdao = new Cad_Torneio_Dao();
+        List<Cad_Torneio_Bean> torneio = jdao.Cadastro();
+
+        System.out.println("================================");
+        System.out.println("TOTAL NO BANCO: " + torneio.size());
+        System.out.println("================================");
         
         // Adicionar Jogadores a tabela
         for (Cad_Torneio_Bean p : jdao.Cadastro()) {
@@ -1058,17 +1072,22 @@ private void configurarTabelaComCheckbox() throws SQLException {
                 p.getCantos_certos(),
                 p.getCantos_errados(),
                 p.getData_registo(),
+                null,
 
             });           
         }  
-        // 🔥 força atualização visual
+    // 🔥 força atualização visual
     modelo.fireTableDataChanged();
+    
+    System.out.println("TOTAL NA JTable: " + modelo.getRowCount());
+    System.out.println("Linhas: " + table.getRowCount());
+    
     }
     
     // Método útil para obter os jogadores selecionados
     public List<Cad_Torneio_Bean> getJogadoresSelecionados() throws SQLException {
         List<Cad_Torneio_Bean> selecionados = new ArrayList<>();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        modelo = (DefaultTableModel) table.getModel();
         
         // Buscar todos os dados dos Jogadores novamente para referência
         Cad_Torneio_Dao jdao = new Cad_Torneio_Dao();
@@ -1090,7 +1109,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
     //Buscar o Resultado da Tabela de Pesquisa:
     
     public void buscarResult(String nomecompleto) throws SQLException {
-    DefaultTableModel modelo = (DefaultTableModel) table.getModel(); 
+    modelo = (DefaultTableModel) table.getModel(); 
     modelo.setNumRows(0);
     Cad_Torneio_Dao pdao = new Cad_Torneio_Dao();
 
@@ -1143,6 +1162,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
     txtLicença.setText("");
     chart.clear();
     lblFoto.setIcon(iconePadrao);
+    txtProcurar.setText("");
      }
      //Gerar Relatório Lista de Jogadores:
     /* private void gerarRelatórioListaE() throws SQLException, JRException {  
@@ -1203,8 +1223,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         
         btnEscolinha.addActionListener(e -> {
         selecionarBotao(btnEscolinha);
-        TelaPrincipal frame = new TelaPrincipal();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        modelo = (DefaultTableModel) table.getModel();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modelo);
         table.setRowSorter(sorter);
 
@@ -1212,7 +1231,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         String filtro1 = "Escolinha";
       
         sorter.setRowFilter(RowFilter.regexFilter(filtro1, 3)); 
-        limparCamposDadosPessoais();
+        limparCampos();
         });
         
         //-------------------------------------
@@ -1220,8 +1239,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         
          btnSub_13.addActionListener(e -> {
         selecionarBotao(btnSub_13);
-        TelaPrincipal frame = new TelaPrincipal();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        modelo = (DefaultTableModel) table.getModel();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modelo);
 
         table.setRowSorter(sorter);
@@ -1229,16 +1247,15 @@ private void configurarTabelaComCheckbox() throws SQLException {
         // valor do filtro (ex: Sub-13)
         String filtro1 = "Sub-13";
         sorter.setRowFilter(RowFilter.regexFilter(filtro1, 3));
-        limparCamposDadosPessoais();
+        limparCampos();
         });
     
         //------------------------------------
         // SUB-15
         
         btnSub_15.addActionListener(e -> {
-        selecionarBotao(btnSub_15);
-         TelaPrincipal frame = new TelaPrincipal();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        selecionarBotao(btnSub_15);       
+        modelo = (DefaultTableModel) table.getModel();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modelo);
 
         table.setRowSorter(sorter);
@@ -1247,7 +1264,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         String filtro1 = "Sub-15";
 
         sorter.setRowFilter(RowFilter.regexFilter(filtro1, 3));
-        limparCamposDadosPessoais();
+        limparCampos();
         });
         
         //------------------------------------
@@ -1256,8 +1273,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
                       
         btnSeniores.addActionListener(e -> {
         selecionarBotao(btnSeniores);
-          TelaPrincipal frame = new TelaPrincipal();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        modelo = (DefaultTableModel) table.getModel();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modelo);
 
         table.setRowSorter(sorter);
@@ -1265,7 +1281,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         // valor do filtro (ex: Seniores)
         String filtro1 = "Seniores";
         sorter.setRowFilter(RowFilter.regexFilter(filtro1, 3));
-        limparCamposDadosPessoais();
+        limparCampos();
         });
         
         //------------------------------------
@@ -1273,8 +1289,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         
         btnSub_20.addActionListener(e -> {
         selecionarBotao(btnSub_20);
-         TelaPrincipal frame = new TelaPrincipal();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        modelo = (DefaultTableModel) table.getModel();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modelo);
 
         table.setRowSorter(sorter);
@@ -1283,7 +1298,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         String filtro1 = "Sub-20";
 
         sorter.setRowFilter(RowFilter.regexFilter(filtro1, 3));
-        limparCamposDadosPessoais();
+        limparCampos();
         });
         
         //---------------------------------
@@ -1291,8 +1306,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         
         btnSub_17.addActionListener(e -> {
         selecionarBotao(btnSub_17);
-         TelaPrincipal frame = new TelaPrincipal();
-        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+        modelo = (DefaultTableModel) table.getModel();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modelo);
 
         table.setRowSorter(sorter);
@@ -1301,7 +1315,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
         String filtro1 = "Sub-17";   
 
         sorter.setRowFilter(RowFilter.regexFilter(filtro1, 3));
-        limparCamposDadosPessoais();
+        limparCampos();
         });
         
         //---------------------------------
@@ -1312,10 +1326,10 @@ private void configurarTabelaComCheckbox() throws SQLException {
             try {
                 mostrarTodos();
             } catch (SQLException ex) {
-                System.getLogger(Janela_Convocado.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                System.getLogger(Janela_Convocado_Torneio.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
         });
-         limparCamposDadosPessoais();
+        limparCampos();
     }
   
      private ImageIcon redimensionarImagemHQ(BufferedImage img, int largura, int altura) {
@@ -1348,7 +1362,34 @@ private void configurarTabelaComCheckbox() throws SQLException {
 
     return redimensionarImagemHQ(img, novaLargura, novaAltura);
 }
-    
+    private void limparCampos() {
+        txtProcurar.setText("");
+        lblIconeFechar.setIcon(null);
+        lblFoto.setIcon(iconePadrao);
+        lblPosição.setText("");
+        txtLicença.setText("");
+        lblPé_Dominante.setText("");
+        lblNº_Camisa.setText("");
+        lblConvocado.setText("");
+        lblGolos.setText("");
+        lblAssis.setText("");
+        lblRemates_Certos.setText("");
+        lblRemates_Errados.setText("");
+        lblPasses_Certos.setText("");
+        lblPasses_Errados.setText("");
+        lblCruz_Certos.setText("");
+        lblCruz_Errados.setText("");
+        lblDuelos_Ganhos.setText("");
+        lblDuelos_Perdidos.setText("");
+        lblPerdas.setText("");
+        lblFalta_Cometidas.setText("");
+        lblFaltas_Sofridas.setText("");
+        lblOpt.setText("");
+        lblAmarelos.setText("");
+        lblVermelhos.setText("");
+        chart.clear();
+        txt_Nome_Torneio.setText("");
+    }
     // Ícone padrão da foto
     Icon iconePadrao = new ImageIcon(getClass().getResource("/icon/icons8-convidado-masculino-100.png")); 
     
@@ -2317,7 +2358,6 @@ private void configurarTabelaComCheckbox() throws SQLException {
                 System.getLogger(Janela_Pesquisa_Jogadores.class.getName()).log(Level.ERROR, (String) null, ex);
             }
         }
-        limparCamposDadosPessoais();
     }//GEN-LAST:event_lblProcurarMouseClicked
 
     private void lblProcurarMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblProcurarMouseEntered
@@ -2435,12 +2475,11 @@ private void configurarTabelaComCheckbox() throws SQLException {
                 } catch (SQLException ex) {
                     System.getLogger(Janela_Convocado_Torneio.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                 }
+        limparCamposDadosPessoais();
             }
         }
 
-        txtProcurar.setText("");
-        limparCamposDadosPessoais();
-        lblFoto.setIcon(iconePadrao);
+        
     }//GEN-LAST:event_lblDeletarMouseClicked
 
     private void lblDeletarMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblDeletarMouseEntered
@@ -2462,8 +2501,8 @@ private void configurarTabelaComCheckbox() throws SQLException {
 
     private void txtProcurarMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtProcurarMouseReleased
         // TODO add your handling code here:
-        String fMaiuscula = StringUtils.capitalize(txtProcurar.getText());
-        txtProcurar.setText(fMaiuscula);
+        /*String fMaiuscula = StringUtils.capitalize(txtProcurar.getText());
+        txtProcurar.setText(fMaiuscula);*/
         /* try {
             buscarResult(fMaiuscula);
         } catch (SQLException ex) {
@@ -2514,9 +2553,7 @@ private void configurarTabelaComCheckbox() throws SQLException {
                 System.getLogger(Janela_Convocado.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
 
-            lblIconeFechar.setIcon(new javax.swing.ImageIcon(
-                getClass().getResource("/icon/close (1).png")
-            ));
+            lblIconeFechar.setIcon(new FlatSVGIcon(getClass().getResource("/icon/close_s.svg")));
         }
     }//GEN-LAST:event_txtProcurarKeyReleased
 
@@ -2525,29 +2562,6 @@ private void configurarTabelaComCheckbox() throws SQLException {
         lblIconeFechar.setCursor(new Cursor(Cursor.HAND_CURSOR));
         txtProcurar.setText("");
         lblIconeFechar.setIcon(null);
-        lblFoto.setIcon(iconePadrao);
-        lblEpoca.setText("");
-        lblPosição.setText("");
-        txtLicença.setText("");
-        lblPé_Dominante.setText("");
-        lblNº_Camisa.setText("");
-        lblConvocado.setText("");
-        lblGolos.setText("");
-        lblAssis.setText("");
-        lblRemates_Certos.setText("");
-        lblRemates_Errados.setText("");
-        lblPasses_Certos.setText("");
-        lblPasses_Errados.setText("");
-        lblCruz_Certos.setText("");
-        lblCruz_Errados.setText("");
-        lblDuelos_Ganhos.setText("");
-        lblDuelos_Perdidos.setText("");
-        lblPerdas.setText("");
-        lblFalta_Cometidas.setText("");
-        lblFaltas_Sofridas.setText("");
-        lblOpt.setText("");
-        lblAmarelos.setText("");
-        lblVermelhos.setText("");
     }//GEN-LAST:event_lblIconeFecharMouseClicked
 
     private void lblIconeFecharMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblIconeFecharMouseEntered

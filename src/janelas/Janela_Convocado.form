@@ -1253,7 +1253,7 @@
                               <Group type="102" alignment="0" attributes="0">
                                   <Component id="txtLicença" min="-2" pref="165" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="lblAnexarPDFLicença" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblVerLicença" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <Component id="lblLicença" alignment="0" min="-2" max="-2" attributes="0"/>
                           </Group>
@@ -1268,7 +1268,7 @@
                           <Component id="lblLicença" min="-2" pref="25" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="lblAnexarPDFLicença" alignment="0" max="32767" attributes="0"/>
+                              <Component id="lblVerLicença" alignment="0" max="32767" attributes="0"/>
                               <Component id="txtLicença" alignment="0" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace pref="16" max="32767" attributes="0"/>
@@ -1285,7 +1285,7 @@
                     <Property name="text" type="java.lang.String" value="Licen&#xe7;a"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="lblAnexarPDFLicen&#xe7;a">
+                <Component class="javax.swing.JLabel" name="lblVerLicen&#xe7;a">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Arial" size="14" style="1"/>
@@ -1297,9 +1297,9 @@
                     <Property name="text" type="java.lang.String" value="Ver Arquivo"/>
                   </Properties>
                   <Events>
-                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="lblAnexarPDFLicen&#xe7;aMouseClicked"/>
-                    <EventHandler event="mouseEntered" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="lblAnexarPDFLicen&#xe7;aMouseEntered"/>
-                    <EventHandler event="mouseExited" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="lblAnexarPDFLicen&#xe7;aMouseExited"/>
+                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="lblVerLicen&#xe7;aMouseClicked"/>
+                    <EventHandler event="mouseEntered" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="lblVerLicen&#xe7;aMouseEntered"/>
+                    <EventHandler event="mouseExited" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="lblVerLicen&#xe7;aMouseExited"/>
                   </Events>
                 </Component>
                 <Component class="textfield.CampoTexto" name="txtLicen&#xe7;a">

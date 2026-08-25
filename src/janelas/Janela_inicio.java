@@ -100,11 +100,11 @@ public class Janela_inicio extends javax.swing.JPanel {
         // =========================
         // CARDS
         // =========================
-        panelLinhaCards.add(Card_Cadastro_Jogadores, "center, w min(100%,700px)");
-        panelLinhaCards.add(Card_Equipe_Técnica, "w min(100%,700px), wrap");
+        panelLinhaCards.add(Card_Cadastro_Jogadores, "center, w min(100%,900px)");
+        panelLinhaCards.add(Card_Equipe_Técnica, "w min(100%,900px), wrap");
 
-        panelLinhaCards.add(Card_Torneio, "center, w min(100%,700px)");
-        panelLinhaCards.add(Card_Provincial, "center, w min(100%,700px)");
+        panelLinhaCards.add(Card_Torneio, "center, w min(100%,900px)");
+        panelLinhaCards.add(Card_Provincial, "center, w min(100%,900px)");
 
         // =========================
         // ADD NO PANEL CENTRAL

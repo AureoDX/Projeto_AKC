@@ -5,6 +5,7 @@ import Notification.Notification;
 import UTIL.FotoPerfil;
 import UTIL.ManipularImagem;
 import borda_arredondada.RoundedBorder;
+import com.formdev.flatlaf.extras.FlatSVGIcon;
 import controle.LimiteTexto;
 import controle.ScrollBarCustom;
 import controleDao.Cad_Jogadores_Dao;
@@ -59,7 +60,9 @@ import visao.TelaPrincipal;
 
 public class Teste_Cadastro_Jogadores extends javax.swing.JPanel {
 
-    File arquivoSelecionado;
+    File arquivoBilhete;
+    File arquivoContrato;
+    File arquivoLicença;
     
     public Teste_Cadastro_Jogadores() {
         initComponents();
@@ -99,6 +102,8 @@ public class Teste_Cadastro_Jogadores extends javax.swing.JPanel {
             }
         };
         wrapperScroll.setOpaque(false);
+        
+         btnSelecionarImagem.setIcon(new FlatSVGIcon(getClass().getResource("/icon/photo_s.svg")));
         
         panelTopo.removeAll();
 
@@ -970,10 +975,10 @@ private void criarPainelFormulario() {
 
             try {
 
-                arquivoSelecionado = fc.getSelectedFile();
+                arquivoBilhete = fc.getSelectedFile();
 
-                txtBilhete.setText(arquivoSelecionado.getName());
-                txtBilhete.setToolTipText(arquivoSelecionado.getAbsolutePath());
+                txtBilhete.setText(arquivoBilhete.getName());
+                txtBilhete.setToolTipText(arquivoBilhete.getAbsolutePath());
 
             } catch (Exception ex) {
 
@@ -1132,7 +1137,7 @@ private void criarPainelFormulario() {
             byte[] bilheteBytes = null;
 
             try {
-                FileInputStream fis = new FileInputStream(arquivoSelecionado);
+                FileInputStream fis = new FileInputStream(arquivoBilhete);
                 bilheteBytes = fis.readAllBytes();
             } catch (Exception e) {
                 e.printStackTrace();
@@ -1142,7 +1147,7 @@ private void criarPainelFormulario() {
             byte[] licençaBytes = null;
 
             try {
-                FileInputStream fis = new FileInputStream(arquivoSelecionado);
+                FileInputStream fis = new FileInputStream(arquivoLicença);
                 licençaBytes = fis.readAllBytes();
             } catch (Exception e) {
                 e.printStackTrace();
@@ -1153,7 +1158,7 @@ private void criarPainelFormulario() {
             byte[] contratoBytes = null;
 
             try {
-                FileInputStream fis = new FileInputStream(arquivoSelecionado);
+                FileInputStream fis = new FileInputStream(arquivoContrato);
                 contratoBytes = fis.readAllBytes();
             } catch (Exception e) {
                 e.printStackTrace();
@@ -1248,9 +1253,9 @@ private void criarPainelFormulario() {
 
             try {
 
-                arquivoSelecionado = fc.getSelectedFile();
+                arquivoLicença = fc.getSelectedFile();
 
-                txtLicença.setText(arquivoSelecionado.getName());
+                txtLicença.setText(arquivoLicença.getName());
 
             } catch (Exception ex) {
 
@@ -1292,10 +1297,10 @@ private void criarPainelFormulario() {
 
             try {
 
-                arquivoSelecionado = fc.getSelectedFile();
+                arquivoContrato = fc.getSelectedFile();
 
-                txtContrato.setText(arquivoSelecionado.getName());
-                txtContrato.setToolTipText(arquivoSelecionado.getAbsolutePath());
+                txtContrato.setText(arquivoContrato.getName());
+                txtContrato.setToolTipText(arquivoContrato.getAbsolutePath());
 
             } catch (Exception ex) {
 

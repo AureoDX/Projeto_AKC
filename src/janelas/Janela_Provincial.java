@@ -278,7 +278,7 @@ public class Janela_Provincial extends javax.swing.JPanel {
     public void replace(FilterBypass fb, int offset, int length, String text, AttributeSet attrs)
             throws BadLocationException {
 
-        if (text.matches("[0-9 ]+")) {
+        if (text.matches("[0-9 ]*")) {
             super.replace(fb, offset, length, text, attrs);
         }
     }
@@ -705,7 +705,7 @@ private void criarPainelForm() {
 
         panelTopo.setOpaque(false);
 
-        comboJornada.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Jornada", "1º Jornada", "2º Jornada", "3º Jornada", "4º Jornada", "5º Jornada", "6º Jornada", "7º Jornada", "8º Jornada", "9º Jornada", "10º Jornada", "11º Jornada", "12º Jornada", "13º Jornada", "14º Jornada", "15º Jornada", "16º Jornada", "17º Jornada", "18º Jornada", "19º Jornada", "20º Jornada" }));
+        comboJornada.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Jornada", "1º Jornada", "2º Jornada", "3º Jornada", "4º Jornada", "5º Jornada", "6º Jornada", "7º Jornada", "8º Jornada", "9º Jornada", "10º Jornada", "11º Jornada", "12º Jornada", "13º Jornada", "14º Jornada", "15º Jornada", "16º Jornada", "17º Jornada", "18º Jornada", "19º Jornada", "20º Jornada", "21º Jornada", "22º Jornada", "23º Jornada", "24º Jornada", "25º Jornada", "26º Jornada", "27º Jornada", "28º Jornada", "29º Jornada", "30º Jornada", "31º Jornada", "32º Jornada", "33º Jornada", "34º Jornada", "35º Jornada", "36º Jornada", "37º Jornada", "38º Jornada", "39º Jornada", "40º Jornada", "41º Jornada", "42º Jornada", "43º Jornada", "44º Jornada", "45º Jornada", "46º Jornada", "47º Jornada", "48º Jornada", "49º Jornada", "50º Jornada" }));
         comboJornada.addActionListener(this::comboJornadaActionPerformed);
 
         lblCadastroProvincial.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
@@ -1177,7 +1177,7 @@ private void criarPainelForm() {
 
         comboOpt.setBackground(new java.awt.Color(242, 242, 242));
         comboOpt.setForeground(new java.awt.Color(204, 204, 204));
-        comboOpt.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0", "1º P", "2º P" }));
+        comboOpt.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0", "1º P", "2º P", "2" }));
 
         javax.swing.GroupLayout panelProdução_OfensivaLayout = new javax.swing.GroupLayout(panelProdução_Ofensiva);
         panelProdução_Ofensiva.setLayout(panelProdução_OfensivaLayout);
@@ -1911,7 +1911,7 @@ private void criarPainelForm() {
 
         String texto = txtNomeCompleto.getText().trim();
 
-        if (texto.length() < 2) return;
+        if (texto.length() < 3) return;
 
         
             try {
@@ -1970,24 +1970,25 @@ private void criarPainelForm() {
 }
 
                     // PDF (LICENÇA)
-                    byte[] pdfBytes = jogador.getLicença();
+                   // byte[] pdfBytes = jogador.getLicença();
+                    
+                    licencaBytes = jogador.getLicença();
+                    
+                    if (licencaBytes != null && licencaBytes.length > 0) {
 
-                    if (pdfBytes != null && pdfBytes.length > 0) {
+                    File arquivoTemp = File.createTempFile("licenca_", ".pdf");
 
-                        File arquivoTemp = File.createTempFile("licença_", ".pdf");
-
-                        try (FileOutputStream fos = new FileOutputStream(arquivoTemp)) {
-                            fos.write(pdfBytes);
-                        }
-
-                        txtLicença.setText(arquivoTemp.getAbsolutePath());
-
-                    } else {
-
-                        txtLicença.setText("Sem Licença");
-                       // JOptionPane.showMessageDialog(null, "Jogador não possui Licença!");
-
+                    try (FileOutputStream fos = new FileOutputStream(arquivoTemp)) {
+                        fos.write(licencaBytes);
                     }
+
+                    txtLicença.setText(arquivoTemp.getAbsolutePath());
+
+                } else {
+
+                    txtLicença.setText("Sem Licença");
+                }
+                  
                 ajustando = false;
             }
 
@@ -1995,7 +1996,7 @@ private void criarPainelForm() {
 
             JOptionPane.showMessageDialog(null, "Erro ao buscar dados!\nErro: " + ex.getMessage());
             ex.printStackTrace();}
-
+        
         
         txtLicença.setPreferredSize(new Dimension(150, 38));
         txtLicença.setMinimumSize(new Dimension(150, 38));
